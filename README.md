@@ -2,14 +2,18 @@
 
 A small, static research-notebook website for **Yichao Zhang** (Tongji University), built around the first story:
 
-> **时间有限，合作发生。**  
+> **时序博弈**  
+> 时间有限，合作发生。  
 > *Limitation of Time Promotes Cooperation in Structured Collaboration Systems*  
 > IEEE Transactions on Network Science and Engineering, 12(1), 4–12, 2025.
 
+**Live:** <https://yichaozhang1982.github.io/yichaos-lab/>  
+**Repository:** <https://github.com/yichaozhang1982/yichaos-lab>
+
 ## Pages
 
-- `index.html` — landing page: hero, Story 001 feature, research themes, selected publications, about/contact.
-- `story-001.html` — long-form story: the problem, the temporal-game model, an interactive 24-hour allocator, the two original figures, the human experiments, the mechanism, media coverage, and the paper.
+- `index.html` — landing page: hero, 时序博弈 feature, research themes, selected publications, about/contact.
+- `story-001.html` — 《时序博弈》long-form story: the problem, the temporal-game model, an interactive 24-hour allocator, the two original figures, the human experiments, the mechanism, media coverage, and the paper.
 - `assets/paper/limitation-of-time.pdf` — author-provided PDF of the paper.
 - `assets/img/figure-01.png` — Figure 1, rendered from the supplied original PDF.
 - `assets/img/figure-02.png` — Figure 2, rendered from the supplied original PDF.
@@ -41,8 +45,12 @@ python -m http.server 8765
 - Media coverage: 集智俱乐部, “前沿进展：有限时间资源促进有结构协作系统的合作”, 2024-12-10. [WeChat article](https://mp.weixin.qq.com/s/3OYQ2eCyygYReOuJUQQh7A) · [BAAI mirror](https://hub.baai.ac.cn/view/41706).
 - Figures 1, 2 and 4 are reproduced from the paper, © IEEE. They are included here for research communication; please contact the copyright holder for reuse.
 
-## Before publishing
+## Deployment
 
-- Replace the relative `og:image` path with an absolute URL once the site has a domain.
-- Check that the faculty page, Google Scholar, DOI and figshare links are current.
-- The screenshots in `docs/` are documentation previews; they are not loaded by the site.
+The site is published with GitHub Pages from the `main` branch, repository root:
+
+- Repository: `yichaozhang1982/yichaos-lab`
+- Pages URL: `https://yichaozhang1982.github.io/yichaos-lab/`
+- `sitemap.xml`, `robots.txt` and `.nojekyll` are included.
+
+For a custom domain, add a `CNAME` file and update the canonical / `og:url` / `og:image` URLs in both HTML files. The screenshots in `docs/` are documentation previews; they are not loaded by the site.
