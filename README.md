@@ -49,6 +49,7 @@ python -m http.server 8765
 - The 策略战争 2.0 appendix is a static archive: comic carousel, original interface screenshots, rules, and a reconstructed console. It does **not** run the multiplayer backend.
 - Team photos are shown in a responsive 5/4/3/2-column grid; clicking the PI portrait or any student card opens a bio modal with research interests and a link to the ADMIS profile.
 - The 造楼机 story links to a full static prototype under `construction/`, including the embedded SACC, R-HAPPO, and CASH modules. The prototype's `apiMode` is `static`, so built-in replays work without a backend; custom CASH region/parameter recalculation remains a separate server-side feature.
+- The two long `tianchan-leveling` field clips were re-encoded from the supplied 960×544 source (H.264 CRF 29, AAC 64 kbps) so each file stays below the GitHub API upload limit. Other prototype media are unchanged.
 
 ## Content and credits
 
