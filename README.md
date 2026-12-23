@@ -12,7 +12,7 @@ A small, static research-notebook website for **Yichao Zhang** (Tongji Universit
 
 ## Pages
 
-- `index.html` — landing page: hero, 时序博弈 feature, research themes, selected publications, about/contact.
+- `index.html` — landing page: hero, 时序博弈 feature, research themes, selected publications, PI portrait, team photo grid, bio modal, and contact.
 - `story-001.html` — 《时序博弈》long-form story: the problem, the temporal-game model, an interactive 24-hour allocator, the two original figures, the human experiments, the mechanism, media coverage, the paper, and the embedded **策略战争 2.0** archive.
 - `assets/game/comic/` — 15-panel prologue comic from 策略战争 2.0.
 - `assets/game/ui/` — original lobby, preparation, request, and response interface screenshots.
@@ -22,7 +22,9 @@ A small, static research-notebook website for **Yichao Zhang** (Tongji Universit
 - `assets/img/figure-02.png` — Figure 2, rendered from the supplied original PDF.
 - `assets/img/figure-04.png` — Figure 4 (human results), extracted from the paper for the evidence section.
 - `assets/img/og-cover.png` — social sharing card.
-- `docs/preview-home.jpg`, `docs/preview-story.jpg`, `docs/preview-game.jpg` — screenshots of the finished pages and the embedded game archive.
+- `assets/img/team/` — portraits and team member data used by the homepage team section.
+- `assets/js/team.js` — team bio modal data and interaction.
+- `docs/preview-home.jpg`, `docs/preview-story.jpg`, `docs/preview-game.jpg`, `docs/preview-team.jpg` — screenshots of the finished pages, game archive, and team section.
 
 ## Run locally
 
@@ -41,6 +43,7 @@ python -m http.server 8765
 - Accessible focus states, keyboard lightbox, reduced-motion support, and a mobile menu with scroll lock.
 - The 24-hour allocator is a conceptual demonstration, not a reproduction of the original experiment interface.
 - The 策略战争 2.0 appendix is a static archive: comic carousel, original interface screenshots, rules, and a reconstructed console. It does **not** run the multiplayer backend.
+- Team photos are shown in a responsive 5/4/3/2-column grid; clicking the PI portrait or any student card opens a bio modal with research interests and a link to the ADMIS profile.
 
 ## Content and credits
 
@@ -49,6 +52,7 @@ python -m http.server 8765
 - Media coverage: 集智俱乐部, “前沿进展：有限时间资源促进有结构协作系统的合作”, 2024-12-10. [WeChat article](https://mp.weixin.qq.com/s/3OYQ2eCyygYReOuJUQQh7A) · [BAAI mirror](https://hub.baai.ac.cn/view/41706).
 - Figures 1, 2 and 4 are reproduced from the paper, © IEEE. They are included here for research communication; please contact the copyright holder for reuse.
 - 策略战争 2.0 comic and interface images are from the supplied project, © 同济大学 DMB 实验室. The original platform is a Ruby/Sinatra multiplayer service (Redis, PostgreSQL, Beanstalkd, WebSocket); the public site only preserves its story, rules, and visual archive.
+- Team portraits and biographies are sourced from the [ADMIS Lab team page](https://admis-tongji.github.io/team/) and its member pages; photos are © their respective subjects. The homepage uses the lab owner’s portrait in the About card and the ten current students listed by the site owner. Short Chinese bios and research-interest chips are condensed from the ADMIS profiles.
 
 ## Deployment
 
