@@ -13,7 +13,7 @@ A small, static research-notebook website for **Yichao Zhang** (Tongji Universit
 ## Pages
 
 - `index.html` — landing page: hero, 时序博弈 feature, 造楼机 feature, research themes, selected publications, PI portrait, team photo grid, bio modal, alumni links, and contact.
-- `alumni.html` — basic information pages for six graduated students, linked from the bottom of the current-student section. Only name, cohort, degree, major, and research direction are shown.
+- `alumni.html` — directory for seven graduated students, linked from the bottom of the current-student section. Three entries (`杨玥`, `汪宇晗`, `王泽鉴`) include portraits, biographies, education, research interests, and contact links; the remaining entries show basic information.
 - `story-001.html` — 《时序博弈》long-form story: the problem, the temporal-game model, an interactive 24-hour allocator, the two original figures, the human experiments, the mechanism, media coverage, the paper, and the embedded **策略战争 2.0** archive.
 - `story-002.html` — 《造楼机》story: Tianchan construction scenario, SACC, R-HAPPO, CASH, both construction papers (TMLR 2026 and AAAI 2027), and an embedded interactive prototype.
 - `construction/` — the provided static **多机器人协作与调度原型系统** package (index + CSS/JS/JSON + assets + citations + engineering media + SACC/R-HAPPO/CASH modules). Its deployment docs and manifest are intentionally excluded from the public copy.
@@ -27,6 +27,7 @@ A small, static research-notebook website for **Yichao Zhang** (Tongji Universit
 - `assets/img/figure-04.png` — Figure 4 (human results), extracted from the paper for the evidence section.
 - `assets/img/og-cover.png` — social sharing card.
 - `assets/img/team/` — portraits and team member data used by the homepage team section.
+- `assets/img/alumni/` — portraits for the detailed alumni entries (`yang-yue.jpg`, `wang-yuhan.jpg`, `wang-zejian.jpg`).
 - `assets/js/team.js` — team bio modal data and interaction.
 - `docs/preview-home.jpg`, `docs/preview-story.jpg`, `docs/preview-game.jpg`, `docs/preview-team.jpg`, `docs/preview-profile.jpg`, `docs/preview-alumni.jpg`, `docs/preview-story-002.jpg` — screenshots of the finished pages, game archive, team section, PI profile, alumni page, and construction story.
 
@@ -58,8 +59,8 @@ python -m http.server 8765
 - Media coverage: 集智俱乐部, “前沿进展：有限时间资源促进有结构协作系统的合作”, 2024-12-10. [WeChat article](https://mp.weixin.qq.com/s/3OYQ2eCyygYReOuJUQQh7A) · [BAAI mirror](https://hub.baai.ac.cn/view/41706).
 - Figures 1, 2 and 4 are reproduced from the paper, © IEEE. They are included here for research communication; please contact the copyright holder for reuse.
 - 策略战争 2.0 comic and interface images are from the supplied project, © 同济大学 DMB 实验室. The original platform is a Ruby/Sinatra multiplayer service (Redis, PostgreSQL, Beanstalkd, WebSocket); the public site only preserves its story, rules, and visual archive.
-- Team portraits and biographies are sourced from the [ADMIS Lab team page](https://admis-tongji.github.io/team/) and its member pages; photos are © their respective subjects. The homepage uses the lab owner’s portrait in the About card and the ten current students listed by the site owner. Short Chinese bios and research-interest chips are condensed from the ADMIS profiles.
-- Alumni entries (`汪宇晗`, `王泽鉴`, `庄湟新`, `刘甜甜`, `熊敏敏`, `哈木德`) are derived from the supplied `学生信息.xlsx`. Only public-facing basics (name, cohort, degree, major, research direction) are displayed; student IDs, phone numbers, and other administrative fields are intentionally omitted.
+- Team portraits and biographies are sourced from the [ADMIS Lab team page](https://admis-tongji.github.io/team/) and its member pages; photos are © their respective subjects. The homepage uses the lab owner’s portrait in the About card and the ten current students listed by the site owner. Short Chinese bios and research-interest chips are condensed from the ADMIS profiles. `金国栋`'s portrait was replaced with the higher-resolution photo supplied by the site owner.
+- Alumni entries (`汪宇晗`, `王泽鉴`, `庄湟新`, `刘甜甜`, `熊敏敏`, `哈木德`) are derived from the supplied `学生信息.xlsx`; `杨玥` and the detailed profiles for `杨玥`, `汪宇晗`, and `王泽鉴` are derived from the supplied `网站人员信息补充` folder. Only public-facing material is displayed; student IDs, phone numbers, and other administrative fields are intentionally omitted.
 - 造楼机 / prototype content is from the supplied `construction-static` project. The R-HAPPO paper is **Not Every Predecessor Matters: Ancestor-Conditioned Sequential Policy Optimization** by Linyi Wang, Ziao Qiu, Jia Ma, Yichao Zhang, Jihong Guan, Lingcheng Liu, and Lingrui Chen, accepted to AAAI 2027 (Main Technical Track): [OpenReview](https://openreview.net/forum?id=HvrqG8mKZY) · [R-HAPPO code](https://github.com/Parad1se-one/R-HAPPO). The related SACC paper is TMLR 2026 (published version, 12/2026): [OpenReview](https://openreview.net/forum?id=Wjf2Rs44Zv) · [SACC code](https://github.com/Parad1se-one/sacc-drama) · [PDF](assets/paper/sacc-stage-aware.pdf).
 - The supplied AAAI PDF is an anonymized review version whose footer restricts public distribution; it is **not** included in the public site. The story links to OpenReview and the public code repository instead.
 
