@@ -6,20 +6,22 @@
     "slug": "zhang-yichao",
     "zh": "张毅超",
     "en": "Yichao Zhang",
-    "role_zh": "副教授",
-    "role_en": "Associate Professor",
+    "role_zh": "副教授 · 博士生导师",
+    "role_en": "Associate Professor · PhD Supervisor",
     "photo": "assets/img/team/zhang-yichao.jpg",
     "profile": "https://admis-tongji.github.io/members/02yichao-zhang.html",
-    "card_topic": "图神经网络 · 大语言模型 · 网络博弈",
-    "bio": "同济大学计算机科学与技术学院副教授。2004 年获材料物理学士学位，2008 年获材料物理与化学硕士学位，2012 年获同济大学计算机科学博士学位，并曾在伦敦大学学院进行联合博士研究。中国计算机学会、IEEE、ACM 会员。",
+    "card_topic": "多智能体系统 · 大语言模型 · 多模态数据融合",
+    "bio": "同济大学计算机科学与技术学院副教授、博士生导师，大数据与人工智能系副主任。2004 年获材料物理学士学位，2008 年获材料物理与化学硕士学位，2012 年获同济大学计算机科学博士学位，并曾在伦敦大学学院进行联合博士研究。中国计算机学会、IEEE、ACM 会员。",
     "interests": [
-      "图神经网络",
+      "多智能体系统",
       "大语言模型",
-      "链路与权重预测",
-      "加权网络与随机扩散",
-      "社交网络信息扩散",
+      "多模态数据融合",
+      "社交网络传播与锚链预测",
+      "链路及其权重预测",
+      "加权网络建模与随机扩散",
       "网络博弈",
-      "金融数据分析"
+      "金融数据分析",
+      "城市防灾"
     ]
   },
   "ma-gengchen": {

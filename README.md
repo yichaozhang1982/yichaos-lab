@@ -1,6 +1,6 @@
 # Yichao's Lab
 
-A small, static research-notebook website for **Yichao Zhang** (Tongji University), built around the first story:
+A small, static research-notebook website for **Yichao Zhang** (Tongji University), built around two research stories:
 
 > **时序博弈**  
 > 时间有限，合作发生。  
@@ -12,19 +12,23 @@ A small, static research-notebook website for **Yichao Zhang** (Tongji Universit
 
 ## Pages
 
-- `index.html` — landing page: hero, 时序博弈 feature, research themes, selected publications, PI portrait, team photo grid, bio modal, and contact.
+- `index.html` — landing page: hero, 时序博弈 feature, 造楼机 feature, research themes, selected publications, PI portrait, team photo grid, bio modal, alumni links, and contact.
+- `alumni.html` — basic information pages for six graduated students, linked from the bottom of the current-student section. Only name, cohort, degree, major, and research direction are shown.
 - `story-001.html` — 《时序博弈》long-form story: the problem, the temporal-game model, an interactive 24-hour allocator, the two original figures, the human experiments, the mechanism, media coverage, the paper, and the embedded **策略战争 2.0** archive.
+- `story-002.html` — 《造楼机》story: Tianchan construction scenario, SACC, R-HAPPO, CASH, both construction papers (TMLR 2026 and AAAI 2027), and an embedded interactive prototype.
+- `construction/` — the provided static **多机器人协作与调度原型系统** package (index + CSS/JS/JSON + assets + citations + engineering media + SACC/R-HAPPO/CASH modules). Its deployment docs and manifest are intentionally excluded from the public copy.
 - `assets/game/comic/` — 15-panel prologue comic from 策略战争 2.0.
 - `assets/game/ui/` — original lobby, preparation, request, and response interface screenshots.
 - `assets/game/logo.png` — original game logo.
-- `assets/paper/limitation-of-time.pdf` — author-provided PDF of the paper.
+- `assets/paper/limitation-of-time.pdf` — author-provided PDF of the Story 001 paper.
+- `assets/paper/sacc-stage-aware.pdf` — published TMLR version of the SACC paper.
 - `assets/img/figure-01.png` — Figure 1, rendered from the supplied original PDF.
 - `assets/img/figure-02.png` — Figure 2, rendered from the supplied original PDF.
 - `assets/img/figure-04.png` — Figure 4 (human results), extracted from the paper for the evidence section.
 - `assets/img/og-cover.png` — social sharing card.
 - `assets/img/team/` — portraits and team member data used by the homepage team section.
 - `assets/js/team.js` — team bio modal data and interaction.
-- `docs/preview-home.jpg`, `docs/preview-story.jpg`, `docs/preview-game.jpg`, `docs/preview-team.jpg` — screenshots of the finished pages, game archive, and team section.
+- `docs/preview-home.jpg`, `docs/preview-story.jpg`, `docs/preview-game.jpg`, `docs/preview-team.jpg`, `docs/preview-profile.jpg`, `docs/preview-alumni.jpg`, `docs/preview-story-002.jpg` — screenshots of the finished pages, game archive, team section, PI profile, alumni page, and construction story.
 
 ## Run locally
 
@@ -44,6 +48,7 @@ python -m http.server 8765
 - The 24-hour allocator is a conceptual demonstration, not a reproduction of the original experiment interface.
 - The 策略战争 2.0 appendix is a static archive: comic carousel, original interface screenshots, rules, and a reconstructed console. It does **not** run the multiplayer backend.
 - Team photos are shown in a responsive 5/4/3/2-column grid; clicking the PI portrait or any student card opens a bio modal with research interests and a link to the ADMIS profile.
+- The 造楼机 story links to a full static prototype under `construction/`, including the embedded SACC, R-HAPPO, and CASH modules. The prototype's `apiMode` is `static`, so built-in replays work without a backend; custom CASH region/parameter recalculation remains a separate server-side feature.
 
 ## Content and credits
 
@@ -53,6 +58,9 @@ python -m http.server 8765
 - Figures 1, 2 and 4 are reproduced from the paper, © IEEE. They are included here for research communication; please contact the copyright holder for reuse.
 - 策略战争 2.0 comic and interface images are from the supplied project, © 同济大学 DMB 实验室. The original platform is a Ruby/Sinatra multiplayer service (Redis, PostgreSQL, Beanstalkd, WebSocket); the public site only preserves its story, rules, and visual archive.
 - Team portraits and biographies are sourced from the [ADMIS Lab team page](https://admis-tongji.github.io/team/) and its member pages; photos are © their respective subjects. The homepage uses the lab owner’s portrait in the About card and the ten current students listed by the site owner. Short Chinese bios and research-interest chips are condensed from the ADMIS profiles.
+- Alumni entries (`汪宇晗`, `王泽鉴`, `庄湟新`, `刘甜甜`, `熊敏敏`, `哈木德`) are derived from the supplied `学生信息.xlsx`. Only public-facing basics (name, cohort, degree, major, research direction) are displayed; student IDs, phone numbers, and other administrative fields are intentionally omitted.
+- 造楼机 / prototype content is from the supplied `construction-static` project. The R-HAPPO paper is **Not Every Predecessor Matters: Ancestor-Conditioned Sequential Policy Optimization** by Linyi Wang, Ziao Qiu, Jia Ma, Yichao Zhang, Jihong Guan, Lingcheng Liu, and Lingrui Chen, accepted to AAAI 2027 (Main Technical Track): [OpenReview](https://openreview.net/forum?id=HvrqG8mKZY) · [R-HAPPO code](https://github.com/Parad1se-one/R-HAPPO). The related SACC paper is TMLR 2026 (published version, 12/2026): [OpenReview](https://openreview.net/forum?id=Wjf2Rs44Zv) · [SACC code](https://github.com/Parad1se-one/sacc-drama) · [PDF](assets/paper/sacc-stage-aware.pdf).
+- The supplied AAAI PDF is an anonymized review version whose footer restricts public distribution; it is **not** included in the public site. The story links to OpenReview and the public code repository instead.
 
 ## Deployment
 

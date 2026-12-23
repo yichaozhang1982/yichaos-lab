@@ -1,0 +1,39 @@
+/* Compact the original page chrome only when displayed inside the research platform. */
+body.platform-embedded>header{display:none}
+body.platform-embedded[data-platform-module="rhappo"] .hero{display:none}
+body.platform-embedded[data-platform-module="rhappo"] .tabs{margin-top:14px}
+body.platform-embedded[data-platform-module="sacc"] .intro{margin:14px 0}
+body.platform-embedded[data-platform-module="sacc"] .intro h1{font-size:24px;margin-bottom:0}
+body.platform-embedded[data-platform-module="sacc"] .intro p{display:none}
+body.platform-embedded[data-platform-module="cash"]{font-size:16px}
+body.platform-embedded[data-platform-module="cash"] h2{font-size:16px}
+body.platform-embedded[data-platform-module="cash"] :is(.parameters label,.scope-panel .hint,.region-option,.cart-card strong,.cart-card p,.event-text,.time-note,.detail-facts){font-size:14px}
+body.platform-embedded[data-platform-module="cash"] .cart-state{font-size:13px}
+@media(min-width:1181px){
+  body.platform-embedded[data-platform-module="cash"] .equipment-panel .cart-list{display:block}
+  body.platform-embedded[data-platform-module="cash"] .equipment-panel .cart-card{margin-top:10px}
+}
+/* The three interactive workspaces share scale and margins with the portal. */
+body.platform-embedded{--ink:#122b4c;--muted:#526a83;--line:#dbe4f0;--light:#f5f8fc;--page:#f5f8fc;--radius:10px;-webkit-font-smoothing:antialiased}
+body.platform-embedded[data-platform-module=sacc]{--sea:#105bdd;--mint:#e8f2ff}
+body.platform-embedded[data-platform-module=sacc] main,body.platform-embedded[data-platform-module=rhappo] main{width:94%;max-width:1540px;margin:auto;padding-inline:0}
+body.platform-embedded[data-platform-module=sacc] .intro{padding:0;margin:12px 0}
+body.platform-embedded[data-platform-module=sacc] .intro h1{font-size:1.15rem;letter-spacing:normal}
+body.platform-embedded[data-platform-module=sacc] #workflow{background:#fff}
+body.platform-embedded[data-platform-module=sacc] .plan{background:linear-gradient(108deg,#1f414a,#193349)}
+body.platform-embedded[data-platform-module=rhappo] .tabs{margin-block:10px 15px}
+body.platform-embedded[data-platform-module=rhappo] .workspace{gap:15px}
+body.platform-embedded[data-platform-module=rhappo] .algorithm-content{gap:14px}
+body.platform-embedded[data-platform-module=rhappo] .comparison{padding:18px}
+body.platform-embedded[data-platform-module=rhappo] .metric{padding-block:12px}
+body.platform-embedded[data-platform-module=cash] .workspace{padding:16px 3%;max-width:1740px}
+body.platform-embedded[data-platform-module=cash] :is(.panel,.stat){border-radius:10px}
+body.platform-embedded[data-platform-module=cash] .formula-note{font-size:13px}
+@media(max-width:760px){
+ body.platform-embedded[data-platform-module=sacc] .intro{align-items:center}
+ body.platform-embedded[data-platform-module=sacc] .intro h1{font-size:1rem}
+ body.platform-embedded[data-platform-module=cash] .workspace{display:flex;flex-direction:column}
+ body.platform-embedded[data-platform-module=cash] .content{order:-1;width:100%}
+ body.platform-embedded[data-platform-module=cash] .scope-panel{width:100%}
+ body.platform-embedded[data-platform-module=cash] .map-shell{height:auto;aspect-ratio:5/3}
+}

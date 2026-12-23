@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多机器人协作与调度原型系统</title><meta name="description" content="面向智能建造中的工序依赖，集成 SACC 工序交接回放、R-HAPPO 策略更新对照与 CASH 施工调度仿真，提供论文引用和开源代码。"><link rel="icon" href="data:,"><link rel="stylesheet" href="platform.css"><link rel="stylesheet" href="homepage.css"><link rel="stylesheet" href="engineering.css"><link rel="stylesheet" href="publications.css"><script src="platform-config.js"></script><script src="platform-runtime.js"></script><script src="catalog.js"></script><script src="engineering-data.js"></script><script defer src="engineering.js"></script><script defer src="publications.js"></script><script defer src="platform.js"></script><script defer src="explore.js"></script></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ic-expand" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></symbol><symbol id="ic-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol><symbol id="ic-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M10 7.8v8.4l6.4-4.2z"/></symbol><symbol id="ic-site" viewBox="0 0 24 24"><path d="M12 2 2.5 7.4v9L12 22l9.5-5.6v-9zM12 22V12L2.5 7.4M12 12l9.5-4.6M7 5l9.3 4.8"/></symbol><symbol id="ic-camera" viewBox="0 0 24 24"><path d="M9 4h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3Z"/><circle cx="12" cy="13" r="4"/></symbol><symbol id="ic-full" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol><symbol id="ic-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol><symbol id="ic-save" viewBox="0 0 24 24"><path d="M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5M12 3v12m-4-4 4 4 4-4"/></symbol><symbol id="ic-link" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 8v11q0 2 2 2h11"/></symbol><symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12m-12 0L18 6"/></symbol><symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol><symbol id="ic-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol><symbol id="ic-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol><symbol id="ic-chart" viewBox="0 0 24 24"><path d="M4 20h16M6 16v-5m6 5V4m6 12V8"/></symbol><symbol id="ic-refresh" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol><symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-4v.5"/></symbol></defs></svg>
+<header class="header">
+ <div class="mast">
+  <a class="brand" href="#engineering" aria-label="同济大学 ADMIS 实验室 · 工程概况"><img src="assets/tongji-logo.png" alt="同济大学" class="university-logo"><span class="brand-line"></span><span class="lab-logo"><img src="assets/admis-logo.png" alt="ADMIS 先进数据与机器智能系统实验室"></span></a>
+  <nav class="nav" aria-label="系统导航">
+   <button data-page="engineering" aria-current="page" aria-label="工程概况"><span>工程概况</span><span class="compact">概况</span></button>
+   <button data-page="overview" aria-label="研究总览"><span>研究总览</span><span class="compact">研究</span></button>
+   <button data-page="sacc">SACC</button>
+   <button data-page="rhappo">R-HAPPO</button>
+   <button data-page="cash">CASH</button>
+   <button data-page="evidence" aria-label="数据与记录"><span>数据与记录</span><span class="compact">数据</span></button>
+   <button data-page="field" aria-label="现场演示"><span>现场演示</span><span class="compact">现场</span></button>
+  </nav>
+  <button id="wide" aria-label="全屏展示" title="全屏展示" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#ic-expand"/></svg></button>
+ </div>
+</header>
+<main>
+<section id="engineering" class="page">
+ <div class="landscape">
+  <div class="wrap stage">
+   <div class="hero-lead">
+    <p class="eyebrow"><i class="stripes"></i>国家重点研发计划<span class="slash"></span><span class="project-no">2024YFC3811101</span></p>
+    <h1>多机器人协作与调度<br><em>原型系统</em></h1>
+    <p class="lead">聚焦智能建造中的工序依赖。以天蝉系统为例，查看多台机器人如何衔接工序、共用轨道并应对返工。</p>
+    <div class="engineering-actions"><button data-page="overview" class="primary"><svg class="icon" aria-hidden="true"><use href="#ic-grid"/></svg>探索研究内容</button><button data-page="field" data-field-case="tianchan"><svg class="icon" aria-hidden="true"><use href="#ic-play"/></svg>观看现场演示</button></div>
+   </div>
+   <figure class="model" aria-label="天蝉系统工程示意与现场实拍">
+    <div id="diagram">
+     <img class="apparatus" src="assets/scene-0.webp" width="2000" height="1200" alt="天蝉系统工程示意模型，三台悬挂式作业装备沿楼板上方轨道移动" fetchpriority="high">
+     <svg class="leaders" viewBox="0 0 1000 600" aria-hidden="true">
+       <path d="M526 92L582 36H702M250 349L182 420H96M454 342V469L440 483V564"/>
+     </svg>
+     <button class="pin p-track" data-info="track"><b>共享轨道</b><span></span></button>
+     <button class="pin p-floor" data-info="floor"><b>施工作业区</b><span></span></button>
+     <button class="pin p-robot" data-info="robot"><b>整平机器人</b><span></span></button>
+    </div>
+    <div id="real" hidden><button data-info="photo" aria-label="放大查看天蝉系统现场照片"><img src="engineering/images/tianchan-worksite.jpg" alt="悬挂式机器人和轨道的现场照片"><span><svg class="icon" aria-hidden="true"><use href="#ic-expand"/></svg>天蝉系统现场</span></button></div>
+    <figcaption role="group" aria-label="切换工程视图">
+     <button data-view="diagram" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#ic-site"/></svg>系统示意</button>
+     <button data-view="real" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#ic-camera"/></svg>现场实拍</button>
+    </figcaption>
+   </figure>
+  </div>
+ </div>
+ <div class="wrap landing-research">
+  <div class="section-head"><h2>研究内容</h2><span>RESEARCH</span><button class="text-link" data-page="evidence"><svg class="icon" aria-hidden="true"><use href="#ic-chart"/></svg>数据与记录</button></div>
+  <div class="entry-grid">
+<button class="entry sacc" data-page="sacc">
+   <img src="assets/scene-1.webp" width="500" height="400" alt="">
+   <strong>SACC</strong><span>阶段协作学习</span><p>机器人根据前序工种的进度，判断自己何时可以接手、去哪里作业。</p>
+   <small><svg class="icon" aria-hidden="true"><use href="#ic-play"/></svg>DRAMA 工序回放</small>
+  </button><button class="entry rhappo" data-page="rhappo">
+   <img src="assets/scene-2.webp" width="500" height="400" alt="">
+   <strong>R-HAPPO</strong><span>序贯策略优化</span><p>根据智能体之间的依赖关系，找出更新策略时需要考虑的其他智能体。</p>
+   <small><svg class="icon" aria-hidden="true"><use href="#ic-play"/></svg>策略更新对照</small>
+  </button><button class="entry cash" data-page="cash">
+   <img src="assets/scene-3.webp" width="500" height="400" alt="">
+   <strong>CASH</strong><span>动态施工调度</span><p>多台机器人共用轨道。调度器根据设备位置、完工和返工情况安排下一项任务。</p>
+   <small><svg class="icon" aria-hidden="true"><use href="#ic-play"/></svg>施工与返工仿真</small>
+  </button>
+  </div>
+ </div>
+ <section class="wrap publications" aria-labelledby="papers-title">
+  <div class="section-head">
+   <h2 id="papers-title">论文与开源代码</h2><span>PUBLICATIONS</span>
+   <a class="bib-all" href="citations/SACC-R-HAPPO.bib" download><svg class="icon" aria-hidden="true"><use href="#ic-save"/></svg>下载 BibTeX</a>
+  </div>
+  <div id="papers-list"></div>
+ </section>
+ <div class="wrap case-story">
+  <div class="section-head"><h2>天蝉系统的作业现场</h2><span>FIELDWORK</span></div>
+  <div class="story-body">
+   <button id="story-photo" data-page="field" data-field-case="tianchan"><img src="engineering/images/tianchan-system.jpg" loading="lazy" alt="施工楼层上的轨道布置"><span><svg class="icon" aria-hidden="true"><use href="#ic-play"/></svg>现场演示</span></button>
+   <div class="story-copy"><h3>同一区域按工序施工，不同区域并行作业</h3>
+    <p>人员划定作业范围后，调度系统安排机器人进场。振捣、整平、覆膜依次完成，转场时还要等轨道空出来。</p>
+    <div class="work-steps" role="group" aria-label="查看各工序要求">
+     <button data-step="0" aria-pressed="true">振捣</button><button data-step="1" aria-pressed="false">整平</button><button data-step="2" aria-pressed="false">覆膜</button>
+    </div>
+    <p id="step-copy" aria-live="polite"></p><button class="text-link" data-page="cash"><svg class="icon" aria-hidden="true"><use href="#ic-play"/></svg>在 CASH 中查看工序安排</button>
+   </div>
+  </div>
+  <details class="project-identity"><summary><svg class="icon" aria-hidden="true"><use href="#ic-book"/></svg>项目来源与承担任务<span>国家重点研发计划　2024YFC3811101</span><svg class="icon" aria-hidden="true"><use href="#ic-plus"/></svg></summary><dl><div><dt>所属项目</dt><dd>基于工程物联网的建筑工程多场景智能施工装备作业效能管控技术研究与应用</dd></div><div><dt>所属课题</dt><dd>智能施工装备复杂作业系统效能管控理论与方法研究</dd></div><div><dt>承担任务</dt><dd>智能施工装备人机协同机制分析与任务分配策略研究</dd></div><div><dt>承担与协作</dt><dd>同济大学承担课题；上海电器科学研究所（集团）有限公司、中国建筑第八工程局有限公司协作</dd></div><div><dt>执行期限</dt><dd>2025 年 4 月—2028 年 3 月</dd></div></dl></details>
+  
+ </div>
+</section>
+<section id="overview" class="page wrap inner" hidden>
+ <div class="intro-heading"><p class="eyebrow"><i class="stripes"></i>研究总览</p>
+  <h1>从工序协作到施工调度</h1>
+  <p>SACC 研究机器人何时接手，R-HAPPO 研究训练时如何更新策略。CASH 独立处理多台设备共用轨道时的派工问题。</p>
+ </div>
+ <div class="research-projects">
+
+  <article class="research-project sacc" data-module="sacc">
+   <div class="project-heading"><h2>SACC</h2><strong>阶段协作学习</strong></div>
+   <div class="paper-tools" data-paper="sacc"></div>
+   <button class="research-art" data-jump="start" data-page="sacc" aria-label="查看工序交接"><img src="assets/sacc-research.svg" alt="DRAMA 工序回放示意图"></button>
+   <p class="method-description">在同一施工格内，两条并行分支都完成后，下一道工序才能开始。SACC 把这些进度信息按工种整理，帮助每台机器人选择作业位置。</p>
+   <div class="comparison"><h3>独立测试成功率</h3><div class="measure"><span>Easy</span><div><i style="width:97.8%"></i></div><strong>97.8%</strong></div><div class="measure"><span>Hard</span><div><i style="width:96%"></i></div><strong>96.0%</strong></div><p>DRAMA · 每个场景 5 个训练种子，各测试 100 回合。</p></div>
+   <div class="project-actions"><button data-jump="start" data-page="sacc"><svg class="icon" aria-hidden="true"><use href="#ic-play"/></svg>查看工序交接</button><button data-page="sacc" data-jump="experiment">查看独立测试</button></div>
+  </article>
+  <article class="research-project rhappo" data-module="rhappo">
+   <div class="project-heading"><h2>R-HAPPO</h2><strong>序贯策略优化</strong></div>
+   <div class="paper-tools" data-paper="rhappo"></div>
+   <button class="research-art" data-jump="start" data-page="rhappo" aria-label="比较依赖路径"><img src="assets/rhappo-research.svg" alt="策略更新对照示意图"></button>
+   <p class="method-description">训练时，机器人依次更新策略。R-HAPPO 沿给定的依赖树向上查找，只用祖先节点的策略变化来校正当前更新。在九节点示例中，节点 8 保留 0、1、4 三项。</p>
+   <div class="comparison"><h3>相同更新顺序下的胜率</h3><div class="measure"><span>HAPPO</span><div><i style="width:57.3%"></i></div><strong>0.573</strong></div><div class="measure"><span>R-HAPPO</span><div><i style="width:73.9%"></i></div><strong>0.739</strong></div><p>SMAC · 27m_vs_30m，5 个配对种子，胜率取四分位间均值。</p></div>
+   <div class="project-actions"><button data-jump="start" data-page="rhappo"><svg class="icon" aria-hidden="true"><use href="#ic-play"/></svg>比较依赖路径</button><button data-page="rhappo" data-jump="experiment">查看同顺序实验</button></div>
+  </article>
+  <article class="research-project cash" data-module="cash">
+   <div class="project-heading"><h2>CASH</h2><strong>动态施工调度</strong></div>
+   <div class="paper-tools"><span>天蝉系统</span><button data-page="field" data-field-case="tianchan">查看现场演示</button></div>
+   <button class="research-art" data-page="cash" aria-label="查看施工调度"><img src="assets/cash-research.svg" alt="施工与返工仿真示意图"></button>
+   <p class="method-description">调度器先检查工序、轨道和设备是否可用，再给各台机器人分配任务。默认回放中，返工增加了 21.88 分钟的作业量。由于不同区域可并行施工，整批工期增加了 13.71 分钟。</p>
+   <div class="comparison"><h3>默认仿真完工时间</h3><div class="measure"><span>无返工</span><div><i style="width:89.55%"></i></div><strong>626.85 分</strong></div><div class="measure"><span>含返工</span><div><i style="width:91.51%"></i></div><strong>640.56 分</strong></div><p>广州场景 · 15 个区域，种子 3400，返工概率 35%，整平倍率 1。</p></div>
+   <div class="project-actions"><button data-page="cash"><svg class="icon" aria-hidden="true"><use href="#ic-play"/></svg>查看施工调度</button><button data-page="cash" data-jump="experiment">定位返工片段</button></div>
+  </article>
+ </div>
+ <div class="support">
+  <div><p class="eyebrow">系统研发</p><h2>多机器人协作与调度原型系统</h2><p>回放工序交接，对照策略更新，按施工区域模拟派工。启用计算服务后，可重算自选区域并查询运行记录。</p></div>
+  <button data-page="evidence"><svg class="icon" aria-hidden="true"><use href="#ic-chart"/></svg>数据与记录</button>
+ </div>
+</section>
+<section id="module-page" class="page" hidden>
+ <div class="module-toolbar">
+  <div class="module-name"><h1 id="module-title"></h1><button id="brief" aria-expanded="false" aria-controls="module-detail" aria-label="查看研究说明" title="查看研究说明"><svg class="icon" aria-hidden="true"><use href="#ic-info"/></svg></button></div>
+  <div id="module-publication" class="paper-tools" hidden></div>
+  <div class="actions"><button id="related-field" data-page="field"><svg class="icon" aria-hidden="true"><use href="#ic-camera"/></svg>相关现场</button><button id="pause" disabled><svg class="icon" aria-hidden="true"><use href="#ic-play"/></svg><span>播放</span></button><button id="capture"><svg class="icon" aria-hidden="true"><use href="#ic-save"/></svg>保存状态</button><a id="standalone" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#ic-link"/></svg>独立打开</a></div>
+ </div>
+ <div id="module-detail" hidden><p id="module-task"></p><p id="module-description"></p></div>
+ <div class="guide"><strong id="guide-title"></strong><span id="guide-text"></span><button id="jump" disabled></button></div>
+ <div id="frames"></div>
+ <div class="state-bar"><span id="state-summary">正在读取模块状态</span><span id="capture-status" role="status"></span></div>
+</section>
+<section id="evidence" class="page wrap inner" hidden>
+ <div class="section-title">
+  <div class="intro-heading"><p class="eyebrow"><i class="stripes"></i>数据与记录</p><h1>实验数据与回放来源</h1><p>按场景核对测试规模、统计口径和仿真参数。</p></div>
+  <button class="primary" id="download-catalog"><svg class="icon" aria-hidden="true"><use href="#ic-save"/></svg>下载来源索引</button>
+ </div>
+ <div class="ledger">
+  <article class="sacc"><h2>SACC<small>独立测试</small></h2>
+   <div><h3>4 个 DRAMA 场景，<span id="run-count"></span> 组评估，<span id="episode-count"></span> 个测试回合</h3><p>脚本回放展示工序交接。独立测试按方法、训练种子和测试起点记录完成率、成功与否及步数。</p>
+    <div id="scene-register"></div><div class="paper-tools" data-paper="sacc"></div></div>
+   <button data-page="sacc" data-jump="experiment">查看测试结果</button>
+  </article>
+  <article class="rhappo"><h2>R-HAPPO<small>论文实验</small></h2>
+   <div><h3>更新顺序和前序项选择</h3><p>九节点示例展示更新机制。论文实验涵盖 SMAC 和连续控制任务，按任务查看种子数、四分位间均值和置信区间。</p><div class="paper-tools" data-paper="rhappo"></div></div>
+   <button data-page="rhappo" data-jump="experiment">查看实验对照</button>
+  </article>
+  <article class="cash"><h2>CASH<small>工程仿真</small></h2>
+   <div><h3>广州场景，15 区域与 19 区域两组预设</h3><p>内置回放采用种子 3400、返工概率 35%、整平倍率 1。工期为调度仿真结果，区域内的移动轨迹用于说明覆盖过程。</p></div>
+   <button data-page="cash" data-jump="experiment">定位返工片段</button>
+  </article>
+ </div>
+ <div class="record-head"><h2>CASH 计算记录</h2><button id="refresh-runs"><svg class="icon" aria-hidden="true"><use href="#ic-refresh"/></svg>刷新记录</button></div>
+ <p id="runs-status" role="status"></p><div id="runs"></div>
+ <div class="source-note"><h3>数据版本</h3><p id="version"></p><p>“保存状态”导出当前选项与进度。计算服务会另外保存完整回放。</p></div>
+</section>
+<section id="field" class="page field-page wrap inner" hidden>
+ <div class="intro-heading"><p class="eyebrow"><i class="stripes"></i>现场演示</p><h1>工程影像与作业记录</h1></div>
+<div id="field-case-tabs" class="field-case-tabs" role="group" aria-label="选择工程案例"></div>
+  <section class="case-overview" aria-live="polite"><div><span id="case-category" class="case-category"></span><h2 id="case-title"></h2><p id="case-description"></p></div><div id="case-modules" class="case-module-links"></div></section>
+  <section id="field-video-section" class="field-video-section" aria-labelledby="field-video-title"><div class="video-stage"><video id="field-video" controls playsinline preload="metadata" aria-label="现场视频"></video><div class="video-caption"><div><span id="video-kind">工程视频</span><h3 id="field-video-title"></h3><p id="field-video-description"></p><p id="field-video-source" class="section-meta"></p></div><a id="field-video-download" class="download-button" download>下载视频</a></div><div id="video-cues" class="video-cues" aria-label="视频观看位置"></div></div><div><div class="video-list-heading"><h3>视频目录</h3><span id="video-count"></span></div><div id="field-video-list" class="field-video-list"></div><p class="media-help">点击播放或选择时间片段，播放器支持全屏查看。</p><p id="video-status" class="media-status" role="status"></p></div></section>
+  <section id="field-no-video" class="case-material-note" hidden><h3>查看本案例的工程图像</h3><p>当前案例收录的现场记录见下方图集。</p></section>
+  <section class="field-image-section"><div class="field-section-heading"><div><h2>工程图集</h2><p>查看装备、作业空间与示范记录，点击图片展开。</p></div><span id="image-count"></span></div><div id="field-images" class="field-images"></div><p id="images-empty" class="section-meta" hidden>本案例的工程图像正在整理。</p></section>
+  
+</section>
+</main>
+<dialog id="image-viewer" class="image-viewer" aria-labelledby="image-viewer-title"><div class="image-viewer-toolbar"><h2 id="image-viewer-title"></h2><button id="image-viewer-close" aria-label="关闭图片">关闭</button></div><img id="image-viewer-image" alt=""><p id="image-viewer-description"></p><p id="image-viewer-source" class="section-meta"></p><div class="image-viewer-actions"><button id="image-viewer-prev">上一张</button><span id="image-viewer-position"></span><button id="image-viewer-next">下一张</button><a id="image-viewer-download" download>下载图片</a></div></dialog>
+
+<dialog id="object-detail" aria-labelledby="part-title">
+ <img id="part-image" alt="">
+ <div class="part-copy"><button class="close" aria-label="关闭说明"><svg class="icon" aria-hidden="true"><use href="#ic-close"/></svg></button><h2 id="part-title"></h2><p id="part-text"></p><button class="primary" id="part-open"></button></div>
+</dialog>
+<footer><div class="wrap"><img src="assets/admis-logo.png" alt="ADMIS 先进数据与机器智能系统实验室"><span>多机器人协作与调度原型系统</span><span id="connection">本地展示</span></div></footer>
+</body>
+</html>

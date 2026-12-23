@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f32"><meta name="description" content="Explore four DRAMA construction workflows, role-specific progress and the recorded SACC evaluation results.">
+<title>SACC — Construction Workflow Studio</title>
+<link rel="stylesheet" href="studio.css"><link rel="icon" href="data:,">
+<script defer src="scenarios.js"></script><script defer src="cross5-policy.js"></script><script defer src="schedule.js"></script><script defer src="studio.js"></script>
+</head>
+<body data-platform-module="sacc">
+<header><div class="brand"><i aria-hidden="true"><b></b><b></b><b></b></i><strong>SACC</strong><span> / </span><span class="brand-sub" data-en="Research demo" data-zh="研究演示"></span></div>
+<nav><a href="https://openreview.net/forum?id=Wjf2Rs44Zv" data-en="Paper" data-zh="论文"></a><a href="https://github.com/Parad1se-one/sacc-drama" data-en="Code &amp; data" data-zh="代码与数据"></a><button id="lang" class="subtle"></button></nav></header>
+<main>
+<section class="intro"><div><h1 data-en="Construction Workflow Studio" data-zh="施工协同 · 工作流演示"></h1><p data-en="Follow one work cell through its handoffs, then read the robot schedule on the same clock." data-zh="选定一个施工格，沿着工序看交接，再用同一时间轴查看各台机器人的并行作业。"></p></div>
+<button id="tour" class="primary"></button></section>
+<div class="tour-caption" id="caption" hidden><span></span><button id="endTour" data-en="End tour" data-zh="结束导览"></button></div>
+<section class="workbench" aria-label="Workflow explorer">
+<div class="scene-bar"><div class="scenario-list" id="scenarios" role="group" aria-label="Scenario"></div><div class="mode-tabs"><button id="walkTab" data-en="Scheduling replay" data-zh="调度回放"></button><button id="evalTab" data-en="Test results" data-zh="实测结果"></button></div></div>
+<section id="workflow">
+<div id="replaySource" hidden><label><span data-en="Replay" data-zh="回放来源"></span> <select id="sourceChoice"><option value="model" data-en="SACC · trained policy" data-zh="SACC · 模型实跑"></option><option value="script" data-en="Scripted example" data-zh="脚本示例"></option></select></label><span id="traceDetail"></span></div>
+<div class="flow-head"><div><h2 data-en="Cell workflow" data-zh="施工格的工序顺序"></h2><p id="flowHint"></p></div>
+<div class="choose-cell"><label><span data-en="Region" data-zh="施工区"></span><select id="region"></select></label><label><span data-en="Work cell" data-zh="施工格"></span><select id="cell"></select></label></div></div>
+<div id="processGraph" role="group" aria-label="Work cell dependencies"></div>
+<div class="handoff"><div id="handoffText"></div><div class="events-nav"><button id="prevEvent" data-en="Previous event" data-zh="上个节点"></button><button id="nextEvent" data-en="Next handoff" data-zh="下一次交接"></button></div></div>
+<div class="controls" id="controls"><button id="play" class="primary"></button><button id="prev" class="step">−1</button><input type="range" id="time" min="0" value="0"><button id="next" class="step">+1</button><button id="speed"></button><span id="frame" class="counter"></span></div>
+</section>
+<div class="columns"><div class="left"><div class="plan" id="plan">
+<div class="plan-top"><div><div class="plan-kicker" data-en="DRAMA / SITE PLAN" data-zh="DRAMA / 施工平面"></div><h2 id="planTitle"></h2></div><div class="plan-details"><span id="sceneMeta"></span><span class="plan-mode" id="planMode"></span></div></div>
+<canvas id="map" aria-label="Worksite map. Select a work cell using the menu below."></canvas>
+<div class="map-key" id="mapKey"></div></div>
+
+<div class="read-controls" id="readControls" hidden><label><span data-en="Method" data-zh="方法"></span><select id="method"></select></label><label><span data-en="Training seed" data-zh="训练种子"></span><select id="seed"></select></label><label><span data-en="Test start" data-zh="测试起点"></span><select id="episode"></select></label></div>
+</div>
+<aside><div id="inspector"></div></aside></div></section>
+<section class="result-section" id="results"><div class="section-copy"><h2 data-en="Held-out performance" data-zh="独立测试结果"></h2><p id="resultLead"></p><p class="fine" id="resultNote"></p></div><div class="table-scroll"><table><thead><tr><th data-en="Method" data-zh="方法"></th><th>Completion</th><th>Success</th></tr></thead><tbody id="tableBody"></tbody></table></div></section>
+<section class="method-section"><h2 data-en="What SACC learns" data-zh="SACC 学到了什么"></h2><div class="method-body"><p data-en="SACC makes existing task-map information easier for each robot to use. Role-specific progress features tell a robot where its tasks are available and how far upstream work has advanced. Structured rewards and a progress-conditioned centralized critic support learning with sequential policy updates." data-zh="SACC 将任务地图中分散的信息整理成各工种的进度特征，让机器人知道哪些施工格可作业、上游完成到哪里。训练时，结构化奖励和使用进度信息的集中式 critic 配合顺序策略更新。"></p><p data-en="DRAMA is the research simulator developed with SACC. Robots share state at execution time, and the workflow is known in advance." data-zh="DRAMA 是随 SACC 开发的研究模拟器。机器人执行时使用共享状态，工序依赖预先给定。"></p>
+<a href="https://github.com/Parad1se-one/sacc-drama/blob/af5bc3ccb8f2a01e8fdf6d26bb54705112c4779c/reproducibility/REVIEWER_GUIDE.md" data-en="Read the experiment guide" data-zh="查看实验协议与证据"></a></div></section>
+<footer><span>Learning Stage-Aware Construction Coordination for Heterogeneous Construction Robots</span><a href="./sacc-walkthrough.mp4" download data-en="Download scripted tour · English" data-zh="下载脚本导览视频 · 英文"></a></footer>
+</main>
+<script defer src="../../bridge.js"></script>
+</body></html>
