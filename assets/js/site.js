@@ -1,5 +1,5 @@
 /* =========================================================
-   YICHAO'S LAB — interactions
+   YICHAO'S STORYBOOK — interactions
    Vanilla JS. No dependencies.
    ========================================================= */
 

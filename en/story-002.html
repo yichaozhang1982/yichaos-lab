@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building Machines — Yichao's Storybook · Story 002</title>
+  <meta name="description" content="Building Machines: multi-robot collaboration, construction scheduling, and sequential policy optimization. The Tianchan system and interactive prototype behind SACC (TMLR 2026) and R-HAPPO (AAAI 2027).">
+  <meta name="author" content="Yichao Zhang">
+  <meta name="theme-color" content="#f1eee4">
+  <meta property="og:site_name" content="Yichao's Storybook">
+  <meta property="og:title" content="Building Machines — Yichao's Storybook">
+  <meta property="og:description" content="When robots begin to build: multi-robot collaboration, construction scheduling, and sequential policy optimization behind SACC and R-HAPPO.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yichaozhang1982.github.io/yichaos-lab/en/story-002.html">
+  <meta property="og:image" content="https://yichaozhang1982.github.io/yichaos-lab/assets/img/og-construction.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Building Machines · schematic of multi-robot collaboration in the Tianchan system.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://yichaozhang1982.github.io/yichaos-lab/en/story-002.html">
+  <link rel="alternate" hreflang="en" href="https://yichaozhang1982.github.io/yichaos-lab/en/story-002.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://yichaozhang1982.github.io/yichaos-lab/story-002.html">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="story-002">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Yichao's Storybook home">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Yichao's Storybook</span>
+          <span class="brand-sub">Networks · Games · Time</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="story-001.html">Temporal Games</a>
+        <a class="nav-link" href="story-002.html" aria-current="page">Building Machines</a>
+        <a class="nav-link" href="index.html#research">Research</a>
+        <a class="nav-link" href="index.html#publications">Publications</a>
+        <a class="nav-link" href="index.html#about">About</a>
+        <a class="nav-link" href="index.html#team">Team</a>
+        <a class="nav-link nav-lang" href="../story-002.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+        <a class="nav-cta" href="../construction/index.html">Enter the prototype <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="story-hero">
+        <div class="wrap wrap--wide">
+          <div class="story-kicker">
+            <span class="pill pill--signal">Story 002</span>
+            <span class="pill">Intelligent Construction</span>
+            <span class="pill pill--light">AAAI 2027 · Main Technical Track</span>
+          </div>
+
+          <h1 class="story-title">Building <em>Machines</em><span class="story-period">.</span></h1>
+          <p class="story-tagline">Robots begin to build.</p>
+
+          <div class="story-deck">
+            <p class="story-deck-main">
+              When several robots share a single track, every floor becomes a relay. <strong>The Tianchan system, SACC, R-HAPPO, and CASH</strong> connect the worksite, the collaboration, and the policy updates into one continuous line.
+            </p>
+            <div class="story-deck-side">
+              <strong>The short version</strong>
+              A building machine is not one larger machine but a group of robots, a shared track, a sequence of operations, and a system that learns how to update its policies.
+            </div>
+          </div>
+
+          <div class="story-byline">
+            <span>Written by · Yichao's Storybook</span>
+            <span>Based on L. Wang et al.</span>
+            <span>7 min read</span>
+            <span>2027 · Second story</span>
+          </div>
+
+          <figure class="story-hero-figure">
+            <div class="plate">
+              <button class="figure-button" type="button" data-lightbox data-full="../construction/assets/scene-0.webp" data-caption="The Tianchan system · schematic of multi-robot collaboration. Vibration, leveling, and film-covering robots share a track and work in parallel across different zones." aria-label="Enlarge the Building Machines system schematic">
+                <img src="../construction/assets/scene-0.webp" alt="Schematic of the Tianchan system: three suspended construction robots moving along a shared track above a floor slab." width="2000" height="1200">
+                <span class="zoom-hint">Enlarge <span aria-hidden="true">↗</span></span>
+              </button>
+            </div>
+            <figcaption>
+              <span class="fig-id">Field 002 / System schematic</span>
+              <span class="fig-text">The scenario of National Key R&amp;D Program project 2024YFC3811101: vibration, leveling, and film-covering robots share a track on the same floor. They must work in sequence within one zone, and they can work in parallel across different zones.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </header>
+
+      <div class="wrap wrap--wide">
+        <div class="story-body">
+          <aside class="story-toc" aria-label="Story contents">
+            <p class="toc-label">In this story</p>
+            <ol class="toc-list">
+              <li><a href="#chapter-01">01 · A building grows, floor by floor</a></li>
+              <li><a href="#chapter-02">02 · Three research modules</a></li>
+              <li><a href="#chapter-03">03 · Not every predecessor matters</a></li>
+              <li><a href="#chapter-04">04 · Papers and code</a></li>
+              <li><a href="#construction">05 · Inside the prototype</a></li>
+            </ol>
+            <div class="toc-progress">
+              <span class="num" data-toc-percent>0%</span>
+              read so far
+            </div>
+          </aside>
+
+          <div class="story-article">
+            <section class="chapter" id="chapter-01">
+              <div class="chapter-head">
+                <p class="chapter-num">Chapter 01</p>
+                <h2>A building grows, floor by floor</h2>
+              </div>
+
+              <p class="lead">Start on a construction site. Tracks are laid across a floor, and several suspended robots move along them. They perform vibration, leveling, and film-covering operations, and when they move to a new area they must wait for another robot to vacate the track.</p>
+
+              <p>This is the engineering scenario of the “Tianchan system” and the starting point for the multi-robot collaboration and scheduling prototype behind the papers. National Key R&amp;D Program project <strong>2024YFC3811101</strong> focuses on operation dependencies in intelligent construction: within a single zone, a subsequent operation cannot begin until the preceding one is complete; across zones, work can proceed in parallel when the track and equipment allow.</p>
+
+              <p>So the problem is not how to make one robot faster but <strong>how a group of robots shares time, track, position, and tasks.</strong></p>
+
+              <figure class="story-figure">
+                <div class="plate">
+                  <button class="figure-button" type="button" data-lightbox data-full="../construction/engineering/images/tianchan-worksite.jpg" data-caption="The Tianchan system on site: suspended work equipment and track." aria-label="Enlarge the Tianchan system site photograph">
+                    <img src="../construction/engineering/images/tianchan-worksite.jpg" alt="Suspended robots, track, and work floor at a construction site." width="1800" height="997" loading="lazy">
+                    <span class="zoom-hint">Enlarge <span aria-hidden="true">↗</span></span>
+                  </button>
+                </div>
+                <figcaption>
+                  <span class="fig-id">Fieldwork / Site photograph</span>
+                  <span class="fig-text">Operations proceed in sequence within a zone and in parallel across zones. After workers mark out the work areas, the scheduling system dispatches robots to enter; when a robot moves to a new area, it must again wait for the track to clear.</span>
+                </figcaption>
+              </figure>
+
+              <div class="callout">
+                <p class="callout-label">Project / Funding source</p>
+                <p>Parent project: Research and application of operation-efficiency management and control technologies for multi-scenario intelligent construction equipment in building engineering based on the engineering Internet of Things. Subproject: Theory and methods for efficiency management and control of complex operation systems of intelligent construction equipment. Assigned task: Research on human–machine collaboration mechanisms and task allocation strategies for intelligent construction equipment.</p>
+              </div>
+            </section>
+
+            <section class="chapter" id="chapter-02">
+              <div class="chapter-head">
+                <p class="chapter-num">Chapter 02</p>
+                <h2>Three research modules</h2>
+              </div>
+
+              <p>The prototype breaks the “building machine” into three interrelated research modules. They are not three isolated islands: one addresses space and operations, one addresses learning order, and one addresses equipment and time.</p>
+
+              <div class="module-grid">
+                <article class="module-card module-card--sacc">
+                  <img src="../construction/assets/sacc-research.svg" alt="SACC stage-aware collaboration schematic" width="440" height="300" loading="lazy">
+                  <p class="module-tag">SACC / TMLR 2026</p>
+                  <h3>Stage-aware collaborative learning</h3>
+                  <p>Robots judge when they can take over and where to work from the progress of preceding trades. DRAMA replay shows the parallel branches and stage dependencies within the same work cell.</p>
+                  <a class="text-link" href="../construction/modules/sacc/index.html" target="_blank" rel="noopener">Open the SACC replay <span class="arrow" aria-hidden="true">↗</span></a>
+                </article>
+
+                <article class="module-card module-card--rhappo">
+                  <img src="../construction/assets/rhappo-research.svg" alt="R-HAPPO dependency-tree schematic" width="440" height="300" loading="lazy">
+                  <p class="module-tag">R-HAPPO / AAAI 2027</p>
+                  <h3>Sequential policy optimization</h3>
+                  <p>During training, robots update their policies in sequence. R-HAPPO walks up the dependency tree and uses only policy changes at ancestor nodes to correct the current update, discarding irrelevant historical ratios.</p>
+                  <a class="text-link" href="../construction/modules/rhappo/index.html" target="_blank" rel="noopener">Open the policy comparison <span class="arrow" aria-hidden="true">↗</span></a>
+                </article>
+
+                <article class="module-card module-card--cash">
+                  <img src="../construction/assets/cash-research.svg" alt="CASH construction scheduling schematic" width="440" height="300" loading="lazy">
+                  <p class="module-tag">CASH / Construction scheduling</p>
+                  <h3>Dynamic construction scheduling</h3>
+                  <p>Multiple robots share a track. The scheduler assigns the next task based on equipment position, completion, and rework. In the default simulation, rework adds 13.71 minutes to the overall schedule.</p>
+                  <a class="text-link" href="../construction/modules/cash/index.html" target="_blank" rel="noopener">Open the construction simulation <span class="arrow" aria-hidden="true">↗</span></a>
+                </article>
+              </div>
+
+              <p>SACC turns “when to take over and where to go” into decisions that can be replayed; R-HAPPO asks which predecessors training should consult; CASH places the time conflicts of robots sharing a track into a simulation. Only together do the three questions describe a complete floor of the “building machine.”</p>
+            </section>
+
+            <section class="chapter" id="chapter-03">
+              <div class="chapter-head">
+                <p class="chapter-num">Chapter 03</p>
+                <h2>Not every predecessor matters</h2>
+              </div>
+
+              <p>Now move the lens from the construction site to training. In multi-agent reinforcement learning, HAPPO trains a set of policies sequentially: after one agent updates, later agents use the importance ratios of all previously updated agents to correct action probabilities on old trajectories.</p>
+
+              <p>The problem is that <strong>“updated earlier” does not mean “relevant to me.”</strong> If an earlier-updated agent affects neither the current agent's local reward nor the state transitions relevant to it, its changing ratio merely adds variance to the weights—and brings no new information.</p>
+
+              <p>The paper formalizes this: on a dependency structure described by a directed acyclic graph, what genuinely needs to be retained is the “common influence set” that shares downstream influence with the current agent; when the dependency structure is a rooted forest, this set is exactly its ancestors.</p>
+
+              <figure class="story-figure story-figure--svg">
+                <div class="plate">
+                  <img src="../construction/assets/rhappo-research.svg" alt="R-HAPPO retains only ancestor paths in the dependency tree: node 8 keeps nodes 0, 1, and 4." width="440" height="300" loading="lazy">
+                </div>
+                <figcaption>
+                  <span class="fig-id">R-HAPPO / Dependency tree</span>
+                  <span class="fig-text">Nine-node example: the update for node 8 needs to retain only the policy ratios of its three ancestors, 0, 1, and 4; the other predecessor ratios can be marginalized out.</span>
+                </figcaption>
+              </figure>
+
+              <p>Hence R-HAPPO: it keeps HAPPO's centralized critic, distributed actors, PPO loss, and sequential update loop, but does two related things—at each iteration it samples a valid topological order so that ancestors update before descendants, and when updating an agent it retains only ancestor policy ratios.</p>
+
+              <p>The result appears on the 27m_vs_30m task of the StarCraft Multi-Agent Challenge: the interquartile mean win rate across ten paired seeds rises from <strong>0.549</strong> to <strong>0.719</strong>, with a probability of improvement of <strong>0.93</strong>. A matched three-arm ablation further attributes the gain to ratio restriction itself, not merely to topological order.</p>
+
+              <blockquote class="pullquote">
+                The goal is not to make robots try harder, but to make them carry less irrelevant history when they update their policies.
+                <cite>R-HAPPO · AAAI 2027</cite>
+              </blockquote>
+
+              <p>The paper <em>Not Every Predecessor Matters: Ancestor-Conditioned Sequential Policy Optimization</em> has been accepted to the AAAI 2027 Main Technical Track.</p>
+            </section>
+
+            <section class="chapter" id="chapter-04">
+              <div class="chapter-head">
+                <p class="chapter-num">Chapter 04</p>
+                <h2>Papers and code</h2>
+              </div>
+
+              <div class="paper-card">
+                <div class="paper-card-head">
+                  <span>Paper 01 / SACC</span>
+                  <span>TMLR · 2026</span>
+                </div>
+                <div class="paper-card-body">
+                  <h3>Learning Stage-Aware Construction Coordination for Heterogeneous Construction Robots</h3>
+                  <p class="paper-authors">Linyi Wang, Yichao Zhang, Jihong Guan, Wengen Li, Shuigeng Zhou, Lingcheng Liu, Lingrui Chen, Qi Ligang, Ma Xinxu, Peng Jia</p>
+                  <p class="paper-venue">Transactions on Machine Learning Research, 2026. L. Wang and Y. Zhang contributed equally; Y. Zhang and J. Guan are corresponding authors.</p>
+                  <p class="paper-summary">SACC compresses the dynamic task map into role-relevant progress features: whether the current work face is ready, how far upstream work has advanced, and where to go next. Combined with structured stage rewards and a progress-conditioned critic, it learns coordination on DRAMA's four-stage construction pipeline.</p>
+                  <p class="paper-summary">Across five training seeds and 100 test starting points per seed, the paper reports Easy / Hard Completion / Success of <strong>0.985 / 0.978</strong> and <strong>0.997 / 0.960</strong>, and extends the method to eight-robot teams and a seven-node branching pipeline with role re-entry.</p>
+
+                  <div class="paper-actions">
+                    <a class="button button--small" href="https://openreview.net/forum?id=Wjf2Rs44Zv" target="_blank" rel="noopener">OpenReview <span aria-hidden="true">↗</span></a>
+                    <a class="button button--small button--ghost" href="https://github.com/Parad1se-one/sacc-drama" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                    <a class="button button--small button--ghost" href="../assets/paper/sacc-stage-aware.pdf" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a>
+                    <a class="button button--small button--ghost" href="../construction/citations/SACC.bib" download>BibTeX <span aria-hidden="true">↓</span></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="paper-card">
+                <div class="paper-card-head">
+                  <span>Paper 02 / R-HAPPO</span>
+                  <span>AAAI 2027 · Main Technical Track</span>
+                </div>
+                <div class="paper-card-body">
+                  <h3>Not Every Predecessor Matters: Ancestor-Conditioned Sequential Policy Optimization</h3>
+                  <p class="paper-authors">Linyi Wang, Ziao Qiu, Jia Ma, Yichao Zhang, Jihong Guan, Lingcheng Liu, Lingrui Chen</p>
+                  <p class="paper-venue">AAAI Conference on Artificial Intelligence, 2027. Accepted, Main Technical Track.</p>
+
+                  <div class="paper-actions">
+                    <a class="button button--small" href="https://openreview.net/forum?id=HvrqG8mKZY" target="_blank" rel="noopener">OpenReview <span aria-hidden="true">↗</span></a>
+                    <a class="button button--small button--ghost" href="https://github.com/Parad1se-one/R-HAPPO" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                    <a class="button button--small button--ghost" href="../construction/citations/R-HAPPO.bib" download>BibTeX <span aria-hidden="true">↓</span></a>
+                  </div>
+                </div>
+              </div>
+
+              <p>Two papers, one construction story: SACC addresses stage collaboration, and R-HAPPO addresses sequential policy updates. Citations for both papers and the three modules are collected on <a href="../construction/index.html#overview" target="_blank" rel="noopener">the prototype's papers and open-source code page</a>.</p>
+            </section>
+          </div>
+
+          <aside class="story-margin" aria-label="Margin notes">
+            <div class="margin-sticky">
+              <p class="margin-label">Field note / 002</p>
+              <p class="margin-quote">A building machine is not a single machine.<br>It is a group of robots<br><em>relaying on the same floor</em>.</p>
+              <div class="margin-data">
+                <span>Project <strong>2024YFC3811101</strong></span>
+                <span>Method <strong>R-HAPPO</strong></span>
+                <span>Venue <strong>AAAI 2027</strong></span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </article>
+
+    <section class="construction-embed" id="construction">
+      <div class="wrap wrap--wide">
+        <div class="construction-embed-head">
+          <div>
+            <p class="eyebrow">The prototype / Step inside</p>
+            <h2>Multi-robot collaboration and scheduling<br><em>prototype system</em></h2>
+          </div>
+          <p>This is not a static diagram but an interactive replay system. Switch among Engineering overview, Research overview, SACC, R-HAPPO, CASH, Data and records, and Field demo to see how robots make choices across track, operations, and time.</p>
+        </div>
+
+        <div class="construction-shell">
+          <div class="construction-shell-bar">
+            <span><i></i>Building Machines / Tianchan system</span>
+            <a href="../construction/index.html" target="_blank" rel="noopener">Open the prototype in full screen <span aria-hidden="true">↗</span></a>
+          </div>
+          <iframe class="construction-frame" src="../construction/index.html" title="Building Machines: multi-robot collaboration and scheduling prototype system" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+        </div>
+
+        <p class="construction-note">Note: the interactive prototype's original interface is in Chinese; the controls and labels inside the embedded frame remain in Chinese.</p>
+        <p class="construction-note">The static version supports the built-in replay and field media. Custom areas, parameter recalculation, and history require a separate CASH compute service; the current GitHub Pages deployment runs only the static parts.</p>
+      </div>
+    </section>
+
+    <section class="next-story-section">
+      <div class="wrap wrap--wide">
+        <div class="next-story">
+          <p class="eyebrow">More stories / Keep reading</p>
+          <h2>Another question:<br>Why does time make cooperation happen?</h2>
+          <p>Return to the first story, Temporal Games, or keep browsing from the lab's home page.</p>
+          <div class="next-story-actions">
+            <a class="button button--small" href="story-001.html">Read Temporal Games <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="index.html#stories">Back to the lab home page</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap wrap--wide">
+      <div class="footer-cta">
+        <div>
+          <p class="eyebrow">Keep in touch / Contact</p>
+          <h2>When you have time,<br>let's talk <em>cooperation</em>.</h2>
+        </div>
+        <div class="footer-contact">
+          <p>If you are interested in temporal networks, evolutionary games, or in writing research as stories, I'd be glad to hear from you. Good questions deserve a slow conversation.</p>
+          <a class="email-link" href="mailto:yichaozhang@tongji.edu.cn">yichaozhang@tongji.edu.cn</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Yichao's Storybook · Shanghai</span>
+        <nav aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="story-001.html">Temporal Games</a>
+          <a href="story-002.html">Building Machines</a>
+          <a href="../construction/index.html">Prototype</a>
+          <a href="mailto:yichaozhang@tongji.edu.cn">Email</a>
+          <a href="../story-002.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+        </nav>
+        <span>Made as a research notebook</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true" hidden>
+    <button class="lightbox-close" type="button" aria-label="Close image viewer">×</button>
+    <figure>
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# Yichao's Lab
+# Yichao's Storybook
 
 A small, static research-notebook website for **Yichao Zhang** (Tongji University), built around two research stories:
 
@@ -8,12 +8,14 @@ A small, static research-notebook website for **Yichao Zhang** (Tongji Universit
 > IEEE Transactions on Network Science and Engineering, 12(1), 4–12, 2025.
 
 **Live:** <https://yichaozhang1982.github.io/yichaos-lab/>  
+**English edition:** <https://yichaozhang1982.github.io/yichaos-lab/en/>  
 **Repository:** <https://github.com/yichaozhang1982/yichaos-lab>
 
 ## Pages
 
 - `index.html` — landing page: hero, 时序博弈 feature, 造楼机 feature, research themes, selected publications, PI portrait, team photo grid, bio modal, alumni links, and contact.
 - `alumni.html` — directory for seven graduated students, linked from the bottom of the current-student section. Three entries (`杨玥`, `汪宇晗`, `王泽鉴`) include portraits, biographies, education, research interests, and contact links; the remaining entries show basic information.
+- `en/` — English edition with matching structure: `index.html`, `story-001.html`, `story-002.html`, `alumni.html`, and English `team.js`/`site.js`/`game.js` under `en/assets/js/`.
 - `story-001.html` — 《时序博弈》long-form story: the problem, the temporal-game model, an interactive 24-hour allocator, the two original figures, the human experiments, the mechanism, media coverage, the paper, and the embedded **策略战争 2.0** archive.
 - `story-002.html` — 《造楼机》story: Tianchan construction scenario, SACC, R-HAPPO, CASH, both construction papers (TMLR 2026 and AAAI 2027), and an embedded interactive prototype.
 - `construction/` — the provided static **多机器人协作与调度原型系统** package (index + CSS/JS/JSON + assets + citations + engineering media + SACC/R-HAPPO/CASH modules). Its deployment docs and manifest are intentionally excluded from the public copy.
@@ -25,11 +27,12 @@ A small, static research-notebook website for **Yichao Zhang** (Tongji Universit
 - `assets/img/figure-01.png` — Figure 1, rendered from the supplied original PDF.
 - `assets/img/figure-02.png` — Figure 2, rendered from the supplied original PDF.
 - `assets/img/figure-04.png` — Figure 4 (human results), extracted from the paper for the evidence section.
-- `assets/img/og-cover.png` — social sharing card.
+- `assets/img/og-cover.png`, `assets/img/og-cover-en.png` — Chinese and English social sharing cards.
 - `assets/img/team/` — portraits and team member data used by the homepage team section.
 - `assets/img/alumni/` — portraits for the detailed alumni entries (`yang-yue.jpg`, `wang-yuhan.jpg`, `wang-zejian.jpg`).
 - `assets/js/team.js` — team bio modal data and interaction.
 - `docs/preview-home.jpg`, `docs/preview-story.jpg`, `docs/preview-game.jpg`, `docs/preview-team.jpg`, `docs/preview-profile.jpg`, `docs/preview-alumni.jpg`, `docs/preview-story-002.jpg` — screenshots of the finished pages, game archive, team section, PI profile, alumni page, and construction story.
+- `docs/preview-en-home.jpg`, `docs/preview-en-story-001.jpg`, `docs/preview-en-story-002.jpg`, `docs/preview-en-alumni.jpg` — screenshots of the English edition.
 
 ## Run locally
 
@@ -45,6 +48,7 @@ python -m http.server 8765
 - Editorial layout with a paper, ink, signal-red and lime palette.
 - System fonts only (Georgia / Source Han Serif / Segoe UI / Consolas), so the site works offline.
 - Responsive at desktop, tablet and phone widths.
+- Minimum explicit typography is raised to 10px (`0.625rem`); the English edition uses the same CSS.
 - Accessible focus states, keyboard lightbox, reduced-motion support, and a mobile menu with scroll lock.
 - The 24-hour allocator is a conceptual demonstration, not a reproduction of the original experiment interface.
 - The 策略战争 2.0 appendix is a static archive: comic carousel, original interface screenshots, rules, and a reconstructed console. It does **not** run the multiplayer backend.
