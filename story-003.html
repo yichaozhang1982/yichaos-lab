@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>传声筒 — Yichao's Storybook · Story 003</title>
+  <meta name="description" content="传声筒：同一个标签，不同的耳朵。MAIC 用多智能体兴趣协调，预测社交网络信息级联中的下一位参与者。">
+  <meta name="author" content="Yichao Zhang">
+  <meta name="theme-color" content="#f1eee4">
+  <meta property="og:site_name" content="Yichao's Storybook">
+  <meta property="og:title" content="传声筒 — Yichao's Storybook">
+  <meta property="og:description" content="同一个标签，不同的耳朵：MAIC 如何预测信息级联中的下一位参与者。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yichaozhang1982.github.io/yichaos-lab/story-003.html">
+  <meta property="og:image" content="https://yichaozhang1982.github.io/yichaos-lab/assets/img/maic/maic-framework.jpg">
+  <meta property="og:image:width" content="2000">
+  <meta property="og:image:height" content="991">
+  <meta property="og:image:alt" content="MAIC 多智能体兴趣协调模型总体框架。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://yichaozhang1982.github.io/yichaos-lab/story-003.html">
+  <link rel="alternate" hreflang="en" href="https://yichaozhang1982.github.io/yichaos-lab/en/story-003.html">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="story-003">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Yichao's Storybook 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Yichao's Storybook</span>
+          <span class="brand-sub">Networks · Games · Time</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="story-001.html">时序博弈</a>
+        <a class="nav-link" href="story-002.html">造楼机</a>
+        <a class="nav-link" href="story-003.html" aria-current="page">传声筒</a>
+        <a class="nav-link" href="index.html#research">研究</a>
+        <a class="nav-link" href="index.html#publications">论文</a>
+        <a class="nav-link" href="index.html#about">关于</a>
+        <a class="nav-link" href="index.html#team">团队</a>
+        <a class="nav-link nav-lang" href="en/story-003.html" lang="en">EN</a>
+        <a class="nav-cta" href="https://github.com/PPXppx0210/MAIC-cascade-prediction" target="_blank" rel="noopener">代码仓库 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="story-hero">
+        <div class="wrap wrap--wide">
+          <div class="story-kicker">
+            <span class="pill pill--signal">Story 003</span>
+            <span class="pill">信息传播</span>
+            <span class="pill pill--light">AAAI 2027 · Accepted</span>
+          </div>
+
+          <h1 class="story-title">传声<em>筒</em></h1>
+          <p class="story-tagline">同一只传声筒，不同的耳朵。</p>
+
+          <div class="story-deck">
+            <p class="story-deck-main">
+              一个话题标签，把很多人的声音装进同一只传声筒。但传声筒里并不是同一种声音：有人关心配速，有人关心绕行；有人从未关注过你，却可能接住你的下一句话。<strong>MAIC</strong> 试着从这些声音里，预测下一位参与者。
+            </p>
+            <div class="story-deck-side">
+              <strong>The short version</strong>
+              一个标签不是一种兴趣。MAIC 为每种兴趣建立一个智能体，让它们在扩散图上听见彼此，再协调成一个预测。
+            </div>
+          </div>
+
+          <div class="story-byline">
+            <span>撰文 · Yichao's Storybook</span>
+            <span>基于 Y. Zhang et al.</span>
+            <span>6 分钟阅读</span>
+            <span>2027 · 第三则</span>
+          </div>
+
+          <figure class="story-hero-figure">
+            <div class="plate">
+              <button class="figure-button" type="button" data-lightbox data-full="assets/img/maic/maic-framework.jpg" data-caption="MAIC 总体框架：兴趣知识蒸馏、兴趣感知异质扩散图构建，以及带反馈的多智能体用户表示学习。" aria-label="放大 MAIC 总体框架图">
+                <img src="assets/img/maic/maic-framework.jpg" alt="MAIC 总体框架图：上方为兴趣分类器知识蒸馏，下方为兴趣感知异质扩散图和多智能体协调模块。" width="2000" height="991">
+                <span class="zoom-hint">放大 <span aria-hidden="true">↗</span></span>
+              </button>
+            </div>
+            <figcaption>
+              <span class="fig-id">Framework / 总体框架</span>
+              <span class="fig-text">MAIC 先把大模型的兴趣判断蒸馏给轻量分类器，再据此构建兴趣感知异质扩散图；每个兴趣智能体只在各自的图上观察，最后通过带反馈的协调器预测下一位参与者。</span>
+            </figcaption>
+          </figure>
+        </div>
+      </header>
+
+      <div class="wrap wrap--wide">
+        <div class="story-body">
+          <aside class="story-toc" aria-label="故事目录">
+            <p class="toc-label">In this story</p>
+            <ol class="toc-list">
+              <li><a href="#chapter-01">01 · 同一只传声筒，不同的耳朵</a></li>
+              <li><a href="#chapter-02">02 · 下一位接过话筒的人</a></li>
+              <li><a href="#chapter-03">03 · 先让机器听懂兴趣</a></li>
+              <li><a href="#chapter-04">04 · 把不在关注列表里的人连起来</a></li>
+              <li><a href="#chapter-05">05 · 多智能体的协调与回声</a></li>
+              <li><a href="#chapter-06">06 · 它听懂了什么</a></li>
+              <li><a href="#chapter-07">07 · 论文与系列</a></li>
+            </ol>
+            <div class="toc-progress">
+              <span class="num" data-toc-percent>0%</span>
+              read so far
+            </div>
+          </aside>
+
+          <div class="story-article">
+            <section class="chapter" id="chapter-01">
+              <div class="chapter-head">
+                <p class="chapter-num">Chapter 01</p>
+                <h2>同一只传声筒，不同的耳朵</h2>
+              </div>
+
+              <p class="lead">先看一个场景：一场城市马拉松开跑之前，赛事话题下已经挤满声音。参赛者分享配速计划，沿线居民讨论交通管制，还有人问哪条路能绕到起点。</p>
+
+              <p>同一个标签，把这些人放进同一只传声筒。但他们听得见彼此，却未必在说同一件事。有人谈论的是运动表现，有人谈论的是城市交通；同一个“马拉松”，在每个人的耳朵里不是同一条消息。</p>
+
+              <p>这也是信息级联预测的一个难题：<strong>标签不能自动代表一种共同兴趣。</strong>如果只看谁关注了谁，模型会漏掉那些不在关注列表里、却对同一件事有同样兴趣的人；如果把同一个标签下的所有帖子都当成同一种语义，模型又会把并不相关的传播者拉到一起。</p>
+
+              <p>信息级联看起来像一条按时间排开的接力。但真正的接力，往往发生在不同兴趣的回声之间。</p>
+            </section>
+
+            <section class="chapter" id="chapter-02">
+              <div class="chapter-head">
+                <p class="chapter-num">Chapter 02</p>
+                <h2>下一位接过话筒的人</h2>
+              </div>
+
+              <p>把同一个标签下的发帖记录按时间排开，就得到一条信息级联。给定前面一段记录，模型要从还没参与的用户里，挑出最可能接着发帖的人。</p>
+
+              <p>这被称为<strong>下一位参与者预测</strong>（next-participant prediction）。它和“预测最终会有多少人转发”不同，更关心传播的下一步发生在谁身上：给定已经发生的前半段，猜下一个接过话筒的人。</p>
+
+              <figure class="story-figure">
+                <div class="plate">
+                  <button class="figure-button" type="button" data-lightbox data-full="assets/img/maic/maic-task.jpg" data-caption="信息级联中的下一位参与者预测任务：给定一部分级联记录，从未参与用户中选出最可能接着发帖的人；右侧是用户之间的关注关系。" aria-label="放大下一位参与者预测任务示意图">
+                    <img src="assets/img/maic/maic-task.jpg" alt="左侧是观察到的信息级联、候选用户与下一位参与者，右侧是用户关注网络。" width="2000" height="562" loading="lazy">
+                    <span class="zoom-hint">放大 <span aria-hidden="true">↗</span></span>
+                  </button>
+                </div>
+                <figcaption>
+                  <span class="fig-id">Fig. 1 / 任务</span>
+                  <span class="fig-text">左：给定部分观测的级联，从候选用户中预测下一位参与者；右：用户之间的关注关系提供结构线索。</span>
+                </figcaption>
+              </figure>
+
+              <p>用户之间的关注关系提供了结构线索。但“关注”不等于“会参与”，也不等于“只关心这一件事”。一个从未关注过参赛者的人，可能正因为同样关心配速、装备或训练，而成为下一位发言者。</p>
+
+              <p>所以，模型需要同时听见三种东西：帖子在说什么、用户之间怎样相连，以及这些连接在什么时间发生。</p>
+            </section>
+
+            <section class="chapter" id="chapter-03">
+              <div class="chapter-head">
+                <p class="chapter-num">Chapter 03</p>
+                <h2>先让机器听懂兴趣</h2>
+              </div>
+
+              <p>要判断一条帖子在讲什么，先得读懂它。可历史文本量太大，逐条调用大模型成本太高。MAIC 的解法是<strong>知识蒸馏</strong>：先用 LoRA 教师分类器给出软标签，再把这种分辨兴趣的能力教给一个轻量学生分类器。</p>
+
+              <p>一条“马拉松当天怎样绕开封路路段到达起点”的帖子，主要是在谈“交通出行”，但“体育赛事”也离它很近。如果只给学生模型一个正确标签，这层关联就很难学到。</p>
+
+              <p>团队采用解耦知识蒸馏（DKD）：学生先学习教师对正确类别的置信度，再暂时把正确类别放到一边，比较其余各类的相对可能性。训练时，学生还会接受原始标注的监督；一旦教师的判断与原始标注冲突，就降低这条样本上教师指导的权重。</p>
+
+              <p>训练完成后，学生模型的参数被固定下来，作为兴趣分类器批量处理历史帖子，为每条帖子输出一个兴趣概率分布。它输出的不是“这条帖子属于哪个标签”，而是“它可能属于哪些兴趣，以及每种可能性有多大”。</p>
+
+              <blockquote class="pullquote">
+                教师知道怎样分辨，学生要学会批量地分辨。
+                <cite>MAIC · 兴趣分类器</cite>
+              </blockquote>
+            </section>
+
+            <section class="chapter" id="chapter-04">
+              <div class="chapter-head">
+                <p class="chapter-num">Chapter 04</p>
+                <h2>把不在关注列表里的人连起来</h2>
+              </div>
+
+              <p>有了兴趣分类器，下一步是把“兴趣”变成图。</p>
+
+              <p><strong>第一步，给帖子分配兴趣。</strong>分类器为每条帖子输出兴趣概率分布，最高的一项就是兴趣类别。为判断结果可不可信，团队同时看最高概率和整个分布的分散程度：几个类别概率非常接近时，分类结果往往并不可靠。置信度不够的帖子会被过滤掉，避免依据含义模糊的内容把两个用户连起来。</p>
+
+              <p><strong>第二步，在兴趣内部找相邻。</strong>通过筛选的历史帖子按兴趣类别分组，每组内再按发帖时间排序。只要两位用户在同一时间窗口里先后发了同类内容，就从先发帖的一方连一条有向边指向后发帖的一方，表示由兴趣驱动的潜在传播关联。</p>
+
+              <p><strong>第三步，为每种兴趣建一张图。</strong>在原有关注关系之上，加入根据该类兴趣推断出的有向边。同一位用户在不同图里的邻居因此各不相同；这些图被称为<strong>兴趣感知异质扩散图</strong>（IHDGs）。</p>
+
+              <figure class="story-figure">
+                <div class="plate">
+                  <button class="figure-button" type="button" data-lightbox data-full="assets/img/maic/maic-ihdg.jpg" data-caption="兴趣感知异质扩散图（IHDG）的构建过程：兴趣分类、置信过滤、时间窗口内的兴趣边，以及按兴趣拆分的扩散图。" aria-label="放大兴趣感知异质扩散图构建示意图">
+                    <img src="assets/img/maic/maic-ihdg.jpg" alt="IHDG 构建模块：对信息级联进行分类，按置信度筛选，按兴趣与时间窗口生成语义边，并构建多张兴趣扩散图。" width="2000" height="554" loading="lazy">
+                    <span class="zoom-hint">放大 <span aria-hidden="true">↗</span></span>
+                  </button>
+                </div>
+                <figcaption>
+                  <span class="fig-id">Fig. 3 / IHDG</span>
+                  <span class="fig-text">兴趣分类器给出每条帖子的兴趣分布；置信过滤后，在时间窗口内连接同类内容的先后用户，形成按兴趣拆分的扩散图。</span>
+                </figcaption>
+              </figure>
+
+              <p>这些边不一定是关注关系，也不一定是转发关系。它们更像是在说：这两个人，在同一段时间里，对同一类内容产生了兴趣。</p>
+            </section>
+
+            <section class="chapter" id="chapter-05">
+              <div class="chapter-head">
+                <p class="chapter-num">Chapter 05</p>
+                <h2>多智能体的协调与回声</h2>
+              </div>
+
+              <p>每张兴趣图，都是一个智能体的私人观察。一位用户可能既在体育图里活跃，也在科技图里活跃；哪一边更能解释他接下来的参与？MAIC 让不同智能体分别刻画这些兴趣，再由协调器把它们综合起来。</p>
+
+              <p><strong>观察。</strong>每个智能体只看一张兴趣图，用带时间衰减的图注意力网络聚合用户自身和邻居的信息。注意力机制给不同邻居分配不同权重；时间衰减让相隔较久的互动对当前判断影响更小。最后，每个智能体把结果写成一条消息，描述用户在这一兴趣下的活动特征。</p>
+
+              <p><strong>协调。</strong>协调器分两条分支：一条用多层感知机学习多种兴趣之间较稳定的组合关系；另一条通过动态路由，结合用户自身特征为不同兴趣的消息分配权重。两条分支的结果通过门控融合，得到用户的初步表征。</p>
+
+              <p><strong>修正。</strong>协调器把初步表征反馈给各个智能体。每个智能体对照自己的原始消息和全局反馈，判断该补充哪些信息、保留多少原有判断；协调器再汇总一轮修正后的消息，得到兼顾多种兴趣的用户表示。</p>
+
+              <figure class="story-figure">
+                <div class="plate">
+                  <button class="figure-button" type="button" data-lightbox data-full="assets/img/maic/maic-agents.jpg" data-caption="基于兴趣智能体、初始消息、协调器与残差反馈的多智能体用户表示学习模块。" aria-label="放大 MAIC 多智能体用户表示学习示意图">
+                    <img src="assets/img/maic/maic-agents.jpg" alt="MAIC 多智能体模块：环境中的多张兴趣图分别输入兴趣智能体，协调器融合消息并反馈，再进行一轮修正。" width="2000" height="1039" loading="lazy">
+                    <span class="zoom-hint">放大 <span aria-hidden="true">↗</span></span>
+                  </button>
+                </div>
+                <figcaption>
+                  <span class="fig-id">Fig. 4 / 多智能体</span>
+                  <span class="fig-text">每个兴趣智能体只看自己的图；协调器通过 MLP 与路由融合消息，再把反馈送回智能体，形成残差修正。</span>
+                </figcaption>
+              </figure>
+
+              <blockquote class="pullquote">
+                不是把多兴趣压成一条向量，而是让它们先各自说话，再决定谁的声音更大。
+                <cite>MAIC · 协调器</cite>
+              </blockquote>
+            </section>
+
+            <section class="chapter" id="chapter-06">
+              <div class="chapter-head">
+                <p class="chapter-num">Chapter 06</p>
+                <h2>它听懂了什么</h2>
+              </div>
+
+              <p>团队在微博和 Twitter 两个数据集上，把 MAIC 与多种已有方法做了对比。评价指标有两个：命中率（Hits@K）看真实的下一位参与者有没有进入候选名单；平均精度（MAP@K）看他在名单里排得多靠前。</p>
+
+              <figure class="story-figure">
+                <div class="plate">
+                  <button class="figure-button" type="button" data-lightbox data-full="assets/img/maic/maic-results.jpg" data-caption="微博与 Twitter 数据集上的 Hits@K 和 MAP@K 结果：MAIC 在两个数据集上的各项指标均优于已有方法。" aria-label="放大 MAIC 实验结果表">
+                    <img src="assets/img/maic/maic-results.jpg" alt="实验结果表：MAIC 在微博和 Twitter 的 Hits@10、MAP@10、Hits@50、MAP@50、Hits@100、MAP@100 上均优于对比方法。" width="2000" height="406" loading="lazy">
+                    <span class="zoom-hint">放大 <span aria-hidden="true">↗</span></span>
+                  </button>
+                </div>
+                <figcaption>
+                  <span class="fig-id">Table 1 / 结果</span>
+                  <span class="fig-text">微博和 Twitter 数据集上的实验结果。MAIC 在两个数据集上的各项指标都优于对比方法，其中微博 Hits@10 相对提升 92.56%。</span>
+                </figcaption>
+              </figure>
+
+              <p>在两个数据集上，MAIC 的各项指标都优于已有方法。其中微博数据集的 Hits@10 相对提升最明显，达到了 <strong>92.56%</strong>。</p>
+
+              <p>新增的语义边带来了更多信息，但这些边究竟连的是谁，是否同样关键？团队在构图时随机打乱一部分语义边，并逐步提高扰乱比例，观察模型预测下一位参与者的表现。</p>
+
+              <figure class="story-figure">
+                <div class="plate">
+                  <button class="figure-button" type="button" data-lightbox data-full="assets/img/maic/maic-corruption.jpg" data-caption="语义边被打乱的比例越高，微博和 Twitter 数据集上的命中率与平均精度下降得越明显。" aria-label="放大语义边扰乱实验结果图">
+                    <img src="assets/img/maic/maic-corruption.jpg" alt="扰乱的语义边比例从 0% 提高到 70%，微博和 Twitter 上的 Hits@K、MAP@K 均随之下降。" width="2000" height="779" loading="lazy">
+                    <span class="zoom-hint">放大 <span aria-hidden="true">↗</span></span>
+                  </button>
+                </div>
+                <figcaption>
+                  <span class="fig-id">Fig. 5 / 语义边</span>
+                  <span class="fig-text">语义边只被打乱一部分时，模型仍保留一定的预测能力；随着比例升高，两个数据集上的表现都随之下降。</span>
+                </figcaption>
+              </figure>
+
+              <p>这说明，模型能从共同兴趣里挖出多少线索，取决于语义边能否真实反映用户在相近时间对相似内容的关注。它不是在记一条转发链，而是在学一种同时发生的兴趣。</p>
+            </section>
+
+            <section class="chapter" id="chapter-07">
+              <div class="chapter-head">
+                <p class="chapter-num">Chapter 07</p>
+                <h2>论文与系列</h2>
+              </div>
+
+              <div class="paper-card">
+                <div class="paper-card-head">
+                  <span>Paper 04 / MAIC</span>
+                  <span>AAAI 2027 · Accepted</span>
+                </div>
+                <div class="paper-card-body">
+                  <h3>MAIC: Multi-Agent Interest Coordination Model for Cascade Prediction in Social Networks</h3>
+                  <p class="paper-authors">Yichao Zhang, Junxi Peng, Wengen Li, Zhiwei Cao</p>
+                  <p class="paper-venue">AAAI Conference on Artificial Intelligence, 2027. Accepted.</p>
+                  <p class="paper-summary">同一个标签下的帖子可能分属不同兴趣；只依赖关注关系或观察到的级联序列，会漏掉潜在线索。MAIC 先用蒸馏分类器给帖子分配统一兴趣，再构建兴趣感知异质扩散图，并用带反馈的协调器融合多兴趣用户表示。</p>
+                  <p class="paper-summary">在微博和 Twitter 上，MAIC 的 Hits@K 与 MAP@K 均优于代表性基线；微博 Hits@10 相对提升 <strong>92.56%</strong>。</p>
+                  <div class="paper-actions">
+                    <a class="button button--small" href="https://github.com/PPXppx0210/MAIC-cascade-prediction" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                    <a class="button button--small button--ghost" href="assets/paper/maic-aaai2027.bib" download>BibTeX <span aria-hidden="true">↓</span></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="series-card">
+                <div class="paper-card-head">
+                  <span>Series / 信息传播者预测</span>
+                  <span>2025 — 2027</span>
+                </div>
+                <div class="series-body">
+                  <h3>一条关于“下一位参与者”的研究线</h3>
+                  <ol class="series-list">
+                    <li>
+                      <span class="series-year">2025</span>
+                      <div>
+                        <strong>Predicting Participation Shift of Users at the Next Stage in Social Networks</strong>
+                        <p>Y. Zhang, Z. Wang, H. Zhuang, L. Song, G. Wen, J. Guan, S. Zhou · <em>IEEE Transactions on Network Science and Engineering</em>, 12(2), 1066–1079.</p>
+                      </div>
+                      <a href="https://doi.org/10.1109/TNSE.2024.3523300" target="_blank" rel="noopener">DOI <span aria-hidden="true">↗</span></a>
+                    </li>
+                    <li>
+                      <span class="series-year">2026</span>
+                      <div>
+                        <strong>Topic-Aware Multi-heterogeneous Graph Neural Network for Predicting the Next Participant in Information Cascades</strong>
+                        <p>Y. Zhang, Z. Wang, G. Wen, J. Guan, S. Zhou, W. Li, Z. Cao · <em>IEEE Transactions on Artificial Intelligence</em>, 7(3), 1365–1378.</p>
+                      </div>
+                      <a href="https://doi.org/10.1109/TAI.2025.3596930" target="_blank" rel="noopener">DOI <span aria-hidden="true">↗</span></a>
+                    </li>
+                    <li>
+                      <span class="series-year">2027</span>
+                      <div>
+                        <strong>IHD: Interest-aware heterogeneous diffusion model for cascade prediction in social networks</strong>
+                        <p>Y. Zhang, J. Peng, Z. Wang, J. Guan, S. Zhou, W. Li, Z. Cao · <em>Information Sciences</em>, 759, 124035.</p>
+                      </div>
+                      <a href="https://doi.org/10.1016/j.ins.2026.124035" target="_blank" rel="noopener">DOI <span aria-hidden="true">↗</span></a>
+                    </li>
+                    <li>
+                      <span class="series-year">2027</span>
+                      <div>
+                        <strong>MAIC: Multi-Agent Interest Coordination Model for Cascade Prediction in Social Networks</strong>
+                        <p>Y. Zhang, J. Peng, W. Li, Z. Cao · <em>Proceedings of the AAAI Conference on Artificial Intelligence</em>.</p>
+                      </div>
+                      <a href="https://github.com/PPXppx0210/MAIC-cascade-prediction" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+
+              <p class="story-credit">故事依据集智俱乐部《论文速递》稿件与 MAIC 论文摘要编写；图示来自作者提供的论文与新闻稿。MAIC 论文已被 AAAI 2027 录用。</p>
+            </section>
+          </div>
+
+          <aside class="story-margin" aria-label="页边笔记">
+            <div class="margin-sticky">
+              <p class="margin-label">Field note / 003</p>
+              <p class="margin-quote">同一个标签，<br>不等于<br><em>同一种兴趣</em>。</p>
+              <div class="margin-data">
+                <span>Venue <strong>AAAI 2027</strong></span>
+                <span>Method <strong>MAIC</strong></span>
+                <span>Metric <strong>Hits@10 +92.56%</strong></span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </article>
+
+    <section class="next-story-section">
+      <div class="wrap wrap--wide">
+        <div class="next-story">
+          <p class="eyebrow">More stories / 更多故事</p>
+          <h2>另一个问题：<br>谁在推动信息继续走？</h2>
+          <p>回到《造楼机》或《时序博弈》，从另一个问题继续读。</p>
+          <div class="next-story-actions">
+            <a class="button button--small" href="story-002.html">阅读《造楼机》 <span aria-hidden="true">↗</span></a>
+            <a class="button button--small button--ghost" href="story-001.html">阅读《时序博弈》 <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="index.html#stories">返回故事首页</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap wrap--wide">
+      <div class="footer-cta">
+        <div>
+          <p class="eyebrow">Keep in touch / 联系</p>
+          <h2>有时间，<br>聊聊<em>合作</em></h2>
+        </div>
+        <div class="footer-contact">
+          <p>如果你对时序网络、演化博弈，或者把研究写成故事感兴趣，欢迎来信。好的问题，值得慢慢聊。</p>
+          <a class="email-link" href="mailto:yichaozhang@tongji.edu.cn">yichaozhang@tongji.edu.cn</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Yichao's Storybook · Shanghai</span>
+        <nav aria-label="页脚导航">
+          <a href="index.html">Home</a>
+          <a href="story-001.html">时序博弈</a>
+          <a href="story-002.html">造楼机</a>
+          <a href="story-003.html">传声筒</a>
+          <a href="index.html#publications">Publications</a>
+          <a href="mailto:yichaozhang@tongji.edu.cn">Email</a>
+          <a href="en/story-003.html" lang="en">English</a>
+        </nav>
+        <span>Made as a research notebook</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览" aria-hidden="true" hidden>
+    <button class="lightbox-close" type="button" aria-label="关闭图片预览">×</button>
+    <figure>
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

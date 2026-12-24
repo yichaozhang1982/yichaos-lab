@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Megaphone — Yichao's Storybook · Story 003</title>
+  <meta name="description" content="Megaphone: one hashtag, many ears. MAIC coordinates multiple agents of interest to predict the next participant in social-network information cascades.">
+  <meta name="author" content="Yichao Zhang">
+  <meta name="theme-color" content="#f1eee4">
+  <meta property="og:site_name" content="Yichao's Storybook">
+  <meta property="og:title" content="Megaphone — Yichao's Storybook">
+  <meta property="og:description" content="One hashtag, many ears: how MAIC predicts the next participant in information cascades.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yichaozhang1982.github.io/yichaos-lab/en/story-003.html">
+  <meta property="og:image" content="https://yichaozhang1982.github.io/yichaos-lab/assets/img/maic/maic-framework.jpg">
+  <meta property="og:image:width" content="2000">
+  <meta property="og:image:height" content="991">
+  <meta property="og:image:alt" content="Overview of the MAIC multi-agent interest coordination framework.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://yichaozhang1982.github.io/yichaos-lab/en/story-003.html">
+  <link rel="alternate" hreflang="en" href="https://yichaozhang1982.github.io/yichaos-lab/en/story-003.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://yichaozhang1982.github.io/yichaos-lab/story-003.html">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="story-003">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Yichao's Storybook home">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Yichao's Storybook</span>
+          <span class="brand-sub">Networks · Games · Time</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="story-001.html">Temporal Games</a>
+        <a class="nav-link" href="story-002.html">Building Machines</a>
+        <a class="nav-link" href="story-003.html" aria-current="page">Megaphone</a>
+        <a class="nav-link" href="index.html#research">Research</a>
+        <a class="nav-link" href="index.html#publications">Publications</a>
+        <a class="nav-link" href="index.html#about">About</a>
+        <a class="nav-link" href="index.html#team">Team</a>
+        <a class="nav-link nav-lang" href="../story-003.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+        <a class="nav-cta" href="https://github.com/PPXppx0210/MAIC-cascade-prediction" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="story-hero">
+        <div class="wrap wrap--wide">
+          <div class="story-kicker">
+            <span class="pill pill--signal">Story 003</span>
+            <span class="pill">Information Diffusion</span>
+            <span class="pill pill--light">AAAI 2027 · Accepted</span>
+          </div>
+
+          <h1 class="story-title">Mega<em>phone</em></h1>
+          <p class="story-tagline">One megaphone, different ears.</p>
+
+          <div class="story-deck">
+            <p class="story-deck-main">
+              A hashtag gathers many people's voices into the same megaphone. But the megaphone does not carry a single voice: some care about pace, others about detours; some have never followed you, yet may pick up your next sentence. <strong>MAIC</strong> tries to hear these voices and predict who will join next.
+            </p>
+            <div class="story-deck-side">
+              <strong>The short version</strong>
+              A tag is not a single interest. MAIC builds one agent per interest, lets them hear one another across diffusion graphs, and coordinates their voices into a prediction.
+            </div>
+          </div>
+
+          <div class="story-byline">
+            <span>Written by · Yichao's Storybook</span>
+            <span>Based on Y. Zhang et al.</span>
+            <span>6 min read</span>
+            <span>2027 · Third story</span>
+          </div>
+
+          <figure class="story-hero-figure">
+            <div class="plate">
+              <button class="figure-button" type="button" data-lightbox data-full="../assets/img/maic/maic-framework.jpg" data-caption="MAIC in overview: knowledge distillation for interest classification, construction of interest-aware heterogeneous diffusion graphs, and multi-agent user representation learning with feedback." aria-label="Enlarge the MAIC framework overview">
+                <img src="../assets/img/maic/maic-framework.jpg" alt="Overview of the MAIC framework: knowledge distillation for an interest classifier at the top, interest-aware heterogeneous diffusion graphs and a multi-agent coordination module below." width="2000" height="991">
+                <span class="zoom-hint">Enlarge <span aria-hidden="true">↗</span></span>
+              </button>
+            </div>
+            <figcaption>
+              <span class="fig-id">Framework / Overview</span>
+              <span class="fig-text">MAIC first distills a large model's judgment of interest into a lightweight classifier, then builds interest-aware heterogeneous diffusion graphs from it. Each interest agent observes only its own graph, and a coordinator with feedback predicts the next participant.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </header>
+
+      <div class="wrap wrap--wide">
+        <div class="story-body">
+          <aside class="story-toc" aria-label="Story contents">
+            <p class="toc-label">In this story</p>
+            <ol class="toc-list">
+              <li><a href="#chapter-01">01 · One tag, many ears</a></li>
+              <li><a href="#chapter-02">02 · The next person to take the mic</a></li>
+              <li><a href="#chapter-03">03 · Teaching the machine to hear interest</a></li>
+              <li><a href="#chapter-04">04 · Connecting people outside the follower list</a></li>
+              <li><a href="#chapter-05">05 · Coordination and echoes among agents</a></li>
+              <li><a href="#chapter-06">06 · What it learned to hear</a></li>
+              <li><a href="#chapter-07">07 · The paper and the series</a></li>
+            </ol>
+            <div class="toc-progress">
+              <span class="num" data-toc-percent>0%</span>
+              read so far
+            </div>
+          </aside>
+
+          <div class="story-article">
+            <section class="chapter" id="chapter-01">
+              <div class="chapter-head">
+                <p class="chapter-num">Chapter 01</p>
+                <h2>One tag, many ears</h2>
+              </div>
+
+              <p class="lead">Start with a scene: before a city marathon begins, the event's hashtag is already crowded with voices. Runners share pacing plans, residents along the route discuss traffic restrictions, and others ask which road can take them around to the start.</p>
+
+              <p>One hashtag puts all these people into the same megaphone. They can hear one another, but they may not be talking about the same thing. Some discuss athletic performance, others city traffic; the same “marathon” is not the same message in every ear.</p>
+
+              <p>This is also a hard problem for information cascade prediction: <strong>a hashtag does not automatically stand for a shared interest.</strong> A model that looks only at who follows whom will miss people who are not on the follower list but care about the same thing; a model that treats every post under one hashtag as the same semantics will pull together spreaders whose interests are unrelated.</p>
+
+              <p>An information cascade looks like a relay arranged in time. But the real relay often takes place between the echoes of different interests.</p>
+            </section>
+
+            <section class="chapter" id="chapter-02">
+              <div class="chapter-head">
+                <p class="chapter-num">Chapter 02</p>
+                <h2>The next person to take the mic</h2>
+              </div>
+
+              <p>Lay out the posting record under a single hashtag in time, and you have an information cascade. Given an observed prefix, the model must choose, from users who have not yet participated, the person most likely to post next.</p>
+
+              <p>This is called <strong>next-participant prediction</strong>. It differs from predicting how many people will eventually repost: it cares about where the next step of diffusion lands. Given the first half of what has already happened, guess who takes the microphone next.</p>
+
+              <figure class="story-figure">
+                <div class="plate">
+                  <button class="figure-button" type="button" data-lightbox data-full="../assets/img/maic/maic-task.jpg" data-caption="Next-participant prediction in an information cascade: given part of a cascade, choose from unobserved users the one most likely to post next; on the right is the follower network among users." aria-label="Enlarge the next-participant prediction task diagram">
+                    <img src="../assets/img/maic/maic-task.jpg" alt="Left: an observed information cascade, candidate users, and the next participant. Right: the user follower network." width="2000" height="562" loading="lazy">
+                    <span class="zoom-hint">Enlarge <span aria-hidden="true">↗</span></span>
+                  </button>
+                </div>
+                <figcaption>
+                  <span class="fig-id">Fig. 1 / Task</span>
+                  <span class="fig-text">Left: given a partially observed cascade, predict the next participant from candidate users. Right: follower relations among users provide structural clues.</span>
+                </figcaption>
+              </figure>
+
+              <p>Follower relations provide structural clues. But following does not mean participating, and it does not mean caring only about this one thing. Someone who has never followed a runner may be the next to speak precisely because they too care about pace, equipment, or training.</p>
+
+              <p>The model therefore needs to hear three things at once: what a post is saying, how users are connected, and when those connections occur.</p>
+            </section>
+
+            <section class="chapter" id="chapter-03">
+              <div class="chapter-head">
+                <p class="chapter-num">Chapter 03</p>
+                <h2>Teaching the machine to hear interest</h2>
+              </div>
+
+              <p>To judge what a post is about, the model first has to understand it. But historical text is too large to send through a large model post by post; the cost is too high. MAIC's answer is <strong>knowledge distillation</strong>: a LoRA teacher classifier first provides soft labels, and a lightweight student classifier is then taught this ability to distinguish interests.</p>
+
+              <p>A post titled “How to get around the closed sections and reach the start on marathon day” is mainly about transportation, but sports events are close by as well. If the student is given only one correct label, that relationship is hard to learn.</p>
+
+              <p>The team uses decoupled knowledge distillation (DKD): the student first learns the teacher's confidence in the correct class, then temporarily sets that class aside and compares the relative likelihoods of the remaining classes. The student is also supervised by the original annotation during training; when the teacher's judgment conflicts with that annotation, the weight of the teacher's guidance on that sample is reduced.</p>
+
+              <p>After training, the student's parameters are frozen. It becomes the interest classifier, processing historical posts in batches and outputting an interest probability distribution for each post. What it outputs is not “which tag this post belongs to” but “which interests it may belong to, and how likely each is.”</p>
+
+              <blockquote class="pullquote">
+                The teacher knows how to tell them apart; the student must learn to do so in batches.
+                <cite>MAIC · Interest classifier</cite>
+              </blockquote>
+            </section>
+
+            <section class="chapter" id="chapter-04">
+              <div class="chapter-head">
+                <p class="chapter-num">Chapter 04</p>
+                <h2>Connecting people outside the follower list</h2>
+              </div>
+
+              <p>With the interest classifier in hand, the next step is to turn interest into a graph.</p>
+
+              <p><strong>First, assign interests to posts.</strong> The classifier outputs an interest probability distribution for each post, and the highest entry is its interest class. To judge whether the result is credible, the team examines both the top probability and the spread of the whole distribution: when several classes have very similar probabilities, the classification is often unreliable. Posts below a confidence threshold are filtered out, so that ambiguous content does not connect two users.</p>
+
+              <p><strong>Second, find neighbors within each interest.</strong> Filtered historical posts are grouped by interest class and sorted by posting time within each group. Whenever two users post about the same kind of content one after the other within the same time window, a directed edge is drawn from the earlier poster to the later one, indicating a potential interest-driven diffusion relation.</p>
+
+              <p><strong>Third, build one graph per interest.</strong> Directed edges inferred for each interest are added to the original follower relations. The same user therefore has different neighbors in different graphs; these graphs are called <strong>interest-aware heterogeneous diffusion graphs</strong> (IHDGs).</p>
+
+              <figure class="story-figure">
+                <div class="plate">
+                  <button class="figure-button" type="button" data-lightbox data-full="../assets/img/maic/maic-ihdg.jpg" data-caption="Constructing interest-aware heterogeneous diffusion graphs (IHDGs): interest classification, confidence filtering, interest edges within time windows, and diffusion graphs separated by interest." aria-label="Enlarge the interest-aware heterogeneous diffusion graph construction diagram">
+                    <img src="../assets/img/maic/maic-ihdg.jpg" alt="IHDG construction module: classify information cascades, filter by confidence, generate semantic edges by interest and time window, and build multiple interest diffusion graphs." width="2000" height="554" loading="lazy">
+                    <span class="zoom-hint">Enlarge <span aria-hidden="true">↗</span></span>
+                  </button>
+                </div>
+                <figcaption>
+                  <span class="fig-id">Fig. 3 / IHDG</span>
+                  <span class="fig-text">The interest classifier gives an interest distribution for each post; after confidence filtering, users who post about the same kind of content within a time window are connected, producing a diffusion graph for each interest.</span>
+                </figcaption>
+              </figure>
+
+              <p>These edges are not necessarily follower relations, nor are they necessarily repost relations. They are closer to saying: these two people were interested in the same kind of content during the same stretch of time.</p>
+            </section>
+
+            <section class="chapter" id="chapter-05">
+              <div class="chapter-head">
+                <p class="chapter-num">Chapter 05</p>
+                <h2>Coordination and echoes among agents</h2>
+              </div>
+
+              <p>Each interest graph is one agent's private view. A user may be active in both a sports graph and a technology graph; which side better explains their next act of participation? MAIC has different agents represent these interests, and a coordinator synthesize them.</p>
+
+              <p><strong>Observation.</strong> Each agent sees only one interest graph and aggregates information from the user and its neighbors with a time-decayed graph attention network. Attention assigns different weights to different neighbors; time decay makes interactions that are farther apart matter less to the current judgment. Finally, each agent writes its result as a message describing the user's activity in that interest.</p>
+
+              <p><strong>Coordination.</strong> The coordinator has two branches: one learns stable combinations among interests with a multilayer perceptron; the other uses dynamic routing to assign weights to messages from different interests in light of the user's own features. The two branches are fused by a gate to give a preliminary user representation.</p>
+
+              <p><strong>Revision.</strong> The coordinator sends this preliminary representation back to each agent. Each agent compares its original message with the global feedback and decides what to add and how much of its original judgment to keep; the coordinator then aggregates one round of revised messages into a user representation that balances multiple interests.</p>
+
+              <figure class="story-figure">
+                <div class="plate">
+                  <button class="figure-button" type="button" data-lightbox data-full="../assets/img/maic/maic-agents.jpg" data-caption="Multi-agent user representation learning with interest agents, initial messages, a coordinator, and residual feedback." aria-label="Enlarge the MAIC multi-agent user representation learning diagram">
+                    <img src="../assets/img/maic/maic-agents.jpg" alt="MAIC multi-agent module: multiple interest graphs in the environment feed interest agents, a coordinator fuses their messages and returns feedback, and a revision round follows." width="2000" height="1039" loading="lazy">
+                    <span class="zoom-hint">Enlarge <span aria-hidden="true">↗</span></span>
+                  </button>
+                </div>
+                <figcaption>
+                  <span class="fig-id">Fig. 4 / Agents</span>
+                  <span class="fig-text">Each interest agent sees only its own graph; the coordinator fuses messages through an MLP and routing, then sends feedback back to the agents for residual revision.</span>
+                </figcaption>
+              </figure>
+
+              <blockquote class="pullquote">
+                The aim is not to compress many interests into one vector, but to let them speak separately first, and then decide whose voice is louder.
+                <cite>MAIC · Coordinator</cite>
+              </blockquote>
+            </section>
+
+            <section class="chapter" id="chapter-06">
+              <div class="chapter-head">
+                <p class="chapter-num">Chapter 06</p>
+                <h2>What it learned to hear</h2>
+              </div>
+
+              <p>The team compared MAIC with a range of existing methods on two datasets, Weibo and Twitter. Two metrics: Hits@K checks whether the true next participant appears in the candidate list; MAP@K checks how high that participant ranks.</p>
+
+              <figure class="story-figure">
+                <div class="plate">
+                  <button class="figure-button" type="button" data-lightbox data-full="../assets/img/maic/maic-results.jpg" data-caption="Hits@K and MAP@K on Weibo and Twitter: MAIC outperforms existing methods on every metric on both datasets." aria-label="Enlarge the MAIC experimental results table">
+                    <img src="../assets/img/maic/maic-results.jpg" alt="Results table: MAIC outperforms compared methods on Weibo and Twitter in Hits@10, MAP@10, Hits@50, MAP@50, Hits@100, and MAP@100." width="2000" height="406" loading="lazy">
+                    <span class="zoom-hint">Enlarge <span aria-hidden="true">↗</span></span>
+                  </button>
+                </div>
+                <figcaption>
+                  <span class="fig-id">Table 1 / Results</span>
+                  <span class="fig-text">Experimental results on Weibo and Twitter. MAIC outperforms the compared methods on every metric on both datasets, with a relative gain of 92.56% on Weibo Hits@10.</span>
+                </figcaption>
+              </figure>
+
+              <p>On both datasets, MAIC outperforms existing methods on every metric. The most striking relative gain is on Weibo Hits@10, at <strong>92.56%</strong>.</p>
+
+              <p>The added semantic edges carry more information, but does it matter which users those edges connect? During graph construction, the team randomly shuffles a portion of the semantic edges and increases the corruption ratio step by step, watching how next-participant prediction changes.</p>
+
+              <figure class="story-figure">
+                <div class="plate">
+                  <button class="figure-button" type="button" data-lightbox data-full="../assets/img/maic/maic-corruption.jpg" data-caption="As the proportion of corrupted semantic edges rises, Hits@K and MAP@K decline more sharply on both Weibo and Twitter." aria-label="Enlarge the semantic-edge corruption results figure">
+                    <img src="../assets/img/maic/maic-corruption.jpg" alt="As the proportion of corrupted semantic edges rises from 0% to 70%, Hits@K and MAP@K fall on both Weibo and Twitter." width="2000" height="779" loading="lazy">
+                    <span class="zoom-hint">Enlarge <span aria-hidden="true">↗</span></span>
+                  </button>
+                </div>
+                <figcaption>
+                  <span class="fig-id">Fig. 5 / Semantic edges</span>
+                  <span class="fig-text">When only part of the semantic edges is shuffled, the model retains some predictive ability; as the ratio rises, performance drops on both datasets.</span>
+                </figcaption>
+              </figure>
+
+              <p>This suggests that how much a model can extract from shared interest depends on whether semantic edges faithfully reflect users attending to similar content at similar times. It is not memorizing a repost chain; it is learning a kind of interest that happens simultaneously.</p>
+            </section>
+
+            <section class="chapter" id="chapter-07">
+              <div class="chapter-head">
+                <p class="chapter-num">Chapter 07</p>
+                <h2>The paper and the series</h2>
+              </div>
+
+              <div class="paper-card">
+                <div class="paper-card-head">
+                  <span>Paper 04 / MAIC</span>
+                  <span>AAAI 2027 · Accepted</span>
+                </div>
+                <div class="paper-card-body">
+                  <h3>MAIC: Multi-Agent Interest Coordination Model for Cascade Prediction in Social Networks</h3>
+                  <p class="paper-authors">Yichao Zhang, Junxi Peng, Wengen Li, Zhiwei Cao</p>
+                  <p class="paper-venue">AAAI Conference on Artificial Intelligence, 2027. Accepted.</p>
+                  <p class="paper-summary">Posts under one hashtag may belong to different interests; relying only on follower relations or the observed cascade sequence misses latent clues. MAIC first uses a distilled classifier to assign unified interests to posts, then builds interest-aware heterogeneous diffusion graphs and fuses multi-interest user representations with a feedback coordinator.</p>
+                  <p class="paper-summary">On Weibo and Twitter, MAIC beats representative baselines on both Hits@K and MAP@K; on Weibo Hits@10 it achieves a relative gain of <strong>92.56%</strong>.</p>
+                  <div class="paper-actions">
+                    <a class="button button--small" href="https://github.com/PPXppx0210/MAIC-cascade-prediction" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                    <a class="button button--small button--ghost" href="../assets/paper/maic-aaai2027.bib" download>BibTeX <span aria-hidden="true">↓</span></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="series-card">
+                <div class="paper-card-head">
+                  <span>Series / Next-participant prediction</span>
+                  <span>2025 — 2027</span>
+                </div>
+                <div class="series-body">
+                  <h3>A research line about the “next participant”</h3>
+                  <ol class="series-list">
+                    <li>
+                      <span class="series-year">2025</span>
+                      <div>
+                        <strong>Predicting Participation Shift of Users at the Next Stage in Social Networks</strong>
+                        <p>Y. Zhang, Z. Wang, H. Zhuang, L. Song, G. Wen, J. Guan, S. Zhou · <em>IEEE Transactions on Network Science and Engineering</em>, 12(2), 1066–1079.</p>
+                      </div>
+                      <a href="https://doi.org/10.1109/TNSE.2024.3523300" target="_blank" rel="noopener">DOI <span aria-hidden="true">↗</span></a>
+                    </li>
+                    <li>
+                      <span class="series-year">2026</span>
+                      <div>
+                        <strong>Topic-Aware Multi-heterogeneous Graph Neural Network for Predicting the Next Participant in Information Cascades</strong>
+                        <p>Y. Zhang, Z. Wang, G. Wen, J. Guan, S. Zhou, W. Li, Z. Cao · <em>IEEE Transactions on Artificial Intelligence</em>, 7(3), 1365–1378.</p>
+                      </div>
+                      <a href="https://doi.org/10.1109/TAI.2025.3596930" target="_blank" rel="noopener">DOI <span aria-hidden="true">↗</span></a>
+                    </li>
+                    <li>
+                      <span class="series-year">2027</span>
+                      <div>
+                        <strong>IHD: Interest-aware heterogeneous diffusion model for cascade prediction in social networks</strong>
+                        <p>Y. Zhang, J. Peng, Z. Wang, J. Guan, S. Zhou, W. Li, Z. Cao · <em>Information Sciences</em>, 759, 124035.</p>
+                      </div>
+                      <a href="https://doi.org/10.1016/j.ins.2026.124035" target="_blank" rel="noopener">DOI <span aria-hidden="true">↗</span></a>
+                    </li>
+                    <li>
+                      <span class="series-year">2027</span>
+                      <div>
+                        <strong>MAIC: Multi-Agent Interest Coordination Model for Cascade Prediction in Social Networks</strong>
+                        <p>Y. Zhang, J. Peng, W. Li, Z. Cao · <em>Proceedings of the AAAI Conference on Artificial Intelligence</em>.</p>
+                      </div>
+                      <a href="https://github.com/PPXppx0210/MAIC-cascade-prediction" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+
+              <p class="story-credit">This story is based on the Swarma Club “Paper Express” coverage and the MAIC paper abstract; figures are taken from the paper and press materials provided by the authors. The MAIC paper has been accepted to AAAI 2027.</p>
+            </section>
+          </div>
+
+          <aside class="story-margin" aria-label="Margin notes">
+            <div class="margin-sticky">
+              <p class="margin-label">Field note / 003</p>
+              <p class="margin-quote">The same tag<br>is not<br><em>the same interest</em>.</p>
+              <div class="margin-data">
+                <span>Venue <strong>AAAI 2027</strong></span>
+                <span>Method <strong>MAIC</strong></span>
+                <span>Metric <strong>Hits@10 +92.56%</strong></span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </article>
+
+    <section class="next-story-section">
+      <div class="wrap wrap--wide">
+        <div class="next-story">
+          <p class="eyebrow">More stories / Keep reading</p>
+          <h2>Another question:<br>Who keeps the message moving?</h2>
+          <p>Return to Building Machines or Temporal Games and continue from a different question.</p>
+          <div class="next-story-actions">
+            <a class="button button--small" href="story-002.html">Read Building Machines <span aria-hidden="true">↗</span></a>
+            <a class="button button--small button--ghost" href="story-001.html">Read Temporal Games <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="index.html#stories">Back to the lab home page</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap wrap--wide">
+      <div class="footer-cta">
+        <div>
+          <p class="eyebrow">Keep in touch / Contact</p>
+          <h2>When you have time,<br>let's talk <em>cooperation</em></h2>
+        </div>
+        <div class="footer-contact">
+          <p>If you are interested in temporal networks, evolutionary games, or in writing research as stories, I'd be glad to hear from you. Good questions deserve a slow conversation.</p>
+          <a class="email-link" href="mailto:yichaozhang@tongji.edu.cn">yichaozhang@tongji.edu.cn</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Yichao's Storybook · Shanghai</span>
+        <nav aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="story-001.html">Temporal Games</a>
+          <a href="story-002.html">Building Machines</a>
+          <a href="story-003.html">Megaphone</a>
+          <a href="index.html#publications">Publications</a>
+          <a href="index.html#team">Team</a>
+          <a href="mailto:yichaozhang@tongji.edu.cn">Email</a>
+          <a href="../story-003.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+        </nav>
+        <span>Made as a research notebook</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true" hidden>
+    <button class="lightbox-close" type="button" aria-label="Close image viewer">×</button>
+    <figure>
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>
