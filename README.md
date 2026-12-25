@@ -52,6 +52,7 @@ python -m http.server 8765
 - System fonts only (Georgia / Source Han Serif / Segoe UI / Consolas), so the site works offline.
 - Responsive at desktop, tablet and phone widths.
 - Minimum explicit typography is raised to 10px (`0.625rem`); the English edition uses the same CSS.
+- The homepage “Selected work” list is limited to 2025 onward; older papers are no longer shown on the homepage.
 - Accessible focus states, keyboard lightbox, reduced-motion support, and a mobile menu with scroll lock.
 - The 24-hour allocator is a conceptual demonstration, not a reproduction of the original experiment interface.
 - The 策略战争 2.0 appendix is a static archive: comic carousel, original interface screenshots, rules, and a reconstructed console. It does **not** run the multiplayer backend.
