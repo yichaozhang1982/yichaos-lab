@@ -12,10 +12,10 @@
   <meta property="og:description" content="同一个标签，不同的耳朵：MAIC 如何预测信息级联中的下一位参与者。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yichaozhang1982.github.io/yichaos-lab/story-003.html">
-  <meta property="og:image" content="https://yichaozhang1982.github.io/yichaos-lab/assets/img/maic/maic-framework.jpg">
-  <meta property="og:image:width" content="2000">
-  <meta property="og:image:height" content="991">
-  <meta property="og:image:alt" content="MAIC 多智能体兴趣协调模型总体框架。">
+  <meta property="og:image" content="https://yichaozhang1982.github.io/yichaos-lab/assets/img/maic/maic-flow.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1000">
+  <meta property="og:image:alt" content="MAIC 三步方法：听、连、协调。">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://yichaozhang1982.github.io/yichaos-lab/story-003.html">
   <link rel="alternate" hreflang="en" href="https://yichaozhang1982.github.io/yichaos-lab/en/story-003.html">
@@ -91,14 +91,14 @@
 
           <figure class="story-hero-figure">
             <div class="plate">
-              <button class="figure-button" type="button" data-lightbox data-full="assets/img/maic/maic-framework.jpg" data-caption="MAIC 总体框架：兴趣知识蒸馏、兴趣感知异质扩散图构建，以及带反馈的多智能体用户表示学习。" aria-label="放大 MAIC 总体框架图">
-                <img src="assets/img/maic/maic-framework.jpg" alt="MAIC 总体框架图：上方为兴趣分类器知识蒸馏，下方为兴趣感知异质扩散图和多智能体协调模块。" width="2000" height="991">
+              <button class="figure-button" type="button" data-lightbox data-full="assets/img/maic/maic-flow.png" data-caption="MAIC 三步方法：听、连、协调。先读懂每条帖子的兴趣，再为每种兴趣建立扩散图，最后让多个兴趣智能体通过带反馈的协调器一起预测。" aria-label="放大 MAIC 三步方法图">
+                <img src="assets/img/maic/maic-flow.png" alt="MAIC 三步方法信息图：听，识别帖子兴趣；连，为不同兴趣构建扩散图；协调，多个智能体通过协调器预测下一位参与者。" width="1600" height="1000">
                 <span class="zoom-hint">放大 <span aria-hidden="true">↗</span></span>
               </button>
             </div>
             <figcaption>
-              <span class="fig-id">Framework / 总体框架</span>
-              <span class="fig-text">MAIC 先把大模型的兴趣判断蒸馏给轻量分类器，再据此构建兴趣感知异质扩散图；每个兴趣智能体只在各自的图上观察，最后通过带反馈的协调器预测下一位参与者。</span>
+              <span class="fig-id">Method / 三步方法</span>
+              <span class="fig-text">MAIC 先把每条帖子变成兴趣标签，再为每种兴趣建一张图，最后让多个兴趣智能体通过带反馈的协调器一起预测下一位参与者。</span>
             </figcaption>
           </figure>
         </div>
@@ -133,6 +133,19 @@
               <p class="lead">先看一个场景：一场城市马拉松开跑之前，赛事话题下已经挤满声音。参赛者分享配速计划，沿线居民讨论交通管制，还有人问哪条路能绕到起点。</p>
 
               <p>同一个标签，把这些人放进同一只传声筒。但他们听得见彼此，却未必在说同一件事。有人谈论的是运动表现，有人谈论的是城市交通；同一个“马拉松”，在每个人的耳朵里不是同一条消息。</p>
+
+              <figure class="story-figure">
+                <div class="plate">
+                  <button class="figure-button" type="button" data-lightbox data-full="assets/img/maic/maic-tag-tweets.png" data-caption="#马拉松 话题标签下，配速、绕行和装备是三种不同的兴趣导向；每条推文旁标注了对应的兴趣类型。" aria-label="放大 #马拉松 标签下的推文示例">
+                    <img src="assets/img/maic/maic-tag-tweets.png" alt="#马拉松 话题标签下的三条推文：一条谈配速，一条谈绕行，一条谈装备；每条推文分别标注运动表现、城市交通和运动装备三种兴趣类型。" width="1600" height="1000" loading="lazy">
+                    <span class="zoom-hint">放大 <span aria-hidden="true">↗</span></span>
+                  </button>
+                </div>
+                <figcaption>
+                  <span class="fig-id">Scene / 场景</span>
+                  <span class="fig-text">同一个 #马拉松 标签下，配速、绕行和装备只是不同兴趣的入口。标签相同，并不意味着讨论的是同一件事。</span>
+                </figcaption>
+              </figure>
 
               <p>这也是信息级联预测的一个难题：<strong>标签不能自动代表一种共同兴趣。</strong>如果只看谁关注了谁，模型会漏掉那些不在关注列表里、却对同一件事有同样兴趣的人；如果把同一个标签下的所有帖子都当成同一种语义，模型又会把并不相关的传播者拉到一起。</p>
 

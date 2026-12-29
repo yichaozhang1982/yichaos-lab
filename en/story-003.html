@@ -12,10 +12,10 @@
   <meta property="og:description" content="One hashtag, many ears: how MAIC predicts the next participant in information cascades.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yichaozhang1982.github.io/yichaos-lab/en/story-003.html">
-  <meta property="og:image" content="https://yichaozhang1982.github.io/yichaos-lab/assets/img/maic/maic-framework.jpg">
-  <meta property="og:image:width" content="2000">
-  <meta property="og:image:height" content="991">
-  <meta property="og:image:alt" content="Overview of the MAIC multi-agent interest coordination framework.">
+  <meta property="og:image" content="https://yichaozhang1982.github.io/yichaos-lab/assets/img/maic/maic-flow-en.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1000">
+  <meta property="og:image:alt" content="MAIC three-step method: listen, connect, coordinate.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://yichaozhang1982.github.io/yichaos-lab/en/story-003.html">
   <link rel="alternate" hreflang="en" href="https://yichaozhang1982.github.io/yichaos-lab/en/story-003.html">
@@ -92,14 +92,14 @@
 
           <figure class="story-hero-figure">
             <div class="plate">
-              <button class="figure-button" type="button" data-lightbox data-full="../assets/img/maic/maic-framework.jpg" data-caption="MAIC in overview: knowledge distillation for interest classification, construction of interest-aware heterogeneous diffusion graphs, and multi-agent user representation learning with feedback." aria-label="Enlarge the MAIC framework overview">
-                <img src="../assets/img/maic/maic-framework.jpg" alt="Overview of the MAIC framework: knowledge distillation for an interest classifier at the top, interest-aware heterogeneous diffusion graphs and a multi-agent coordination module below." width="2000" height="991">
+              <button class="figure-button" type="button" data-lightbox data-full="../assets/img/maic/maic-flow-en.png" data-caption="MAIC in three moves: listen, connect, coordinate. Read the interest of each post, build a diffusion graph for each interest, and let multiple interest agents predict the next participant through a coordinator with feedback." aria-label="Enlarge the MAIC three-step method">
+                <img src="../assets/img/maic/maic-flow-en.png" alt="MAIC three-step method: listen to posts, connect interest graphs, and coordinate agents to predict the next participant." width="1600" height="1000">
                 <span class="zoom-hint">Enlarge <span aria-hidden="true">↗</span></span>
               </button>
             </div>
             <figcaption>
-              <span class="fig-id">Framework / Overview</span>
-              <span class="fig-text">MAIC first distills a large model's judgment of interest into a lightweight classifier, then builds interest-aware heterogeneous diffusion graphs from it. Each interest agent observes only its own graph, and a coordinator with feedback predicts the next participant.</span>
+              <span class="fig-id">Method / Three steps</span>
+              <span class="fig-text">MAIC turns each post into an interest label, builds a graph for each interest, and lets multiple interest agents predict the next participant through a coordinator with feedback.</span>
             </figcaption>
           </figure>
         </div>
@@ -134,6 +134,19 @@
               <p class="lead">Start with a scene: before a city marathon begins, the event's hashtag is already crowded with voices. Runners share pacing plans, residents along the route discuss traffic restrictions, and others ask which road can take them around to the start.</p>
 
               <p>One hashtag puts all these people into the same megaphone. They can hear one another, but they may not be talking about the same thing. Some discuss athletic performance, others city traffic; the same “marathon” is not the same message in every ear.</p>
+
+              <figure class="story-figure">
+                <div class="plate">
+                  <button class="figure-button" type="button" data-lightbox data-full="../assets/img/maic/maic-tag-tweets-en.png" data-caption="Three posts under the #marathon hashtag about pace, detours, and gear; each post carries its own interest type." aria-label="Enlarge the hashtag posts example">
+                    <img src="../assets/img/maic/maic-tag-tweets-en.png" alt="Three posts under the #marathon hashtag: one about pace, one about detours, and one about gear; each is labeled with an interest type." width="1600" height="1000" loading="lazy">
+                    <span class="zoom-hint">Enlarge <span aria-hidden="true">↗</span></span>
+                  </button>
+                </div>
+                <figcaption>
+                  <span class="fig-id">Scene / Example</span>
+                  <span class="fig-text">Under the same #marathon hashtag, pace, detours, and gear are separate ways into different interests. The same tag does not mean the same conversation.</span>
+                </figcaption>
+              </figure>
 
               <p>This is also a hard problem for information cascade prediction: <strong>a hashtag does not automatically stand for a shared interest.</strong> A model that looks only at who follows whom will miss people who are not on the follower list but care about the same thing; a model that treats every post under one hashtag as the same semantics will pull together spreaders whose interests are unrelated.</p>
 

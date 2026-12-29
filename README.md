@@ -32,7 +32,7 @@ A small, static research-notebook website for **Yichao Zhang** (Tongji Universit
 - `assets/img/og-cover.png`, `assets/img/og-cover-en.png` — Chinese and English social sharing cards.
 - `assets/img/team/` — portraits and team member data used by the homepage team section.
 - `assets/img/alumni/` — portraits for the detailed alumni entries (`yang-yue.jpg`, `wang-yuhan.jpg`, `wang-zejian.jpg`).
-- `assets/img/maic/` — six figures from the MAIC news article and paper: task, framework, IHDG, multi-agent module, results table, and semantic-edge corruption experiment.
+- `assets/img/maic/` — six figures from the MAIC news article and paper (task, framework, IHDG, multi-agent module, results table, and semantic-edge corruption experiment), plus the bilingual three-step overview `maic-flow.png` / `maic-flow-en.png` and the chapter 01 hashtag-post figure `maic-tag-tweets.png` / `maic-tag-tweets-en.png`.
 - `assets/js/team.js` — team bio modal data and interaction.
 - `docs/preview-home.jpg`, `docs/preview-story.jpg`, `docs/preview-game.jpg`, `docs/preview-team.jpg`, `docs/preview-profile.jpg`, `docs/preview-alumni.jpg`, `docs/preview-story-002.jpg` — screenshots of the finished pages, game archive, team section, PI profile, alumni page, and construction story.
 - `docs/preview-en-home.jpg`, `docs/preview-en-story-001.jpg`, `docs/preview-en-story-002.jpg`, `docs/preview-en-alumni.jpg` — screenshots of the English edition.
